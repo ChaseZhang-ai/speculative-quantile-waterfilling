@@ -1,0 +1,430 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Sharp Conditional-Mean Overlap Frontier for Speculative Decoding},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\title{A Sharp Conditional-Mean Overlap Frontier for Speculative Decoding}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed prefix summary, let $a$ be the optimal expected one-step acceptance for a random target on the $V$-coordinate simplex. The conditional-mean proposal achieves at least $a^2+(1-a)^2/(V-1)$. One-hot target laws attain every point on this frontier, and shifted one-hot laws attain the sharp frontier under a common probability floor. If the target retains expected mass $m$ on $K$ coordinates, the normalized mean achieves at least $a^2+(m-a)^2/(K-1)$ for the population optimum on that support. In a compliant recomputation on 120 previously scored archive prompts held out from fitting, optimizing overlap improves both an eight-bin rank allocation (EQWF B8) and a scalar draft temperature (TV-Temp) over their matched cross-entropy controls. On a fresh 48-prompt panel scored under the full-vocabulary target law at temperature 1.0 on shared realized prefixes and averaged equally over Qwen3 and OLMo-2, overlap fitting improves EQWF B8 over KL-Mean B8 by 4.141 percentage points ([3.893, 4.392]) and TV-Temp over KL-Temp by 2.498 percentage points ([2.287, 2.703]). TV-Temp also beats EQWF B8 by 0.862 percentage points (paired 95\% interval [0.737, 0.980]), reproducing the post hoc archive ordering for those two pairs. The policies use different row information even though they share the same top-64 support. Separately, archived scalar rollouts improve committed tokens per round in three regimes, while recorded nucleus loop throughput falls by 1.100 tokens/s.
+\end{abstract}
+
+\section{Introduction}
+How much one-step acceptance can speculative decoding lose by using the conditional mean as its proposal? Suppose a draft sees only a fixed summary of a prefix and may choose any simplex proposal for each summary value. Forward cross-entropy then selects the conditional mean, while the verifier rewards overlap between the proposal and the target sampling distribution \citep{leviathan2023,chen2023}. Exact residual sampling preserves that target law as the proposal varies.
+
+At any fixed summary value, Theorem~\ref{thm:frontier} gives the smallest possible conditional-mean overlap at each value of optimal overlap. One-hot target laws attain the frontier, and their floor-shifted versions attain the corresponding frontier under a common probability floor. The same result gives exact worst-case additive and multiplicative losses. We extend it with a population bound for sub-probabilities on retained coordinates. An atom-aware marginal allocation rule characterizes the optimum, and its empirical solution has a regret bound for independent calibration draws.
+
+We test how much changing the fitting objective improves held-out overlap within two proposal classes. B8 fits one rank probability vector per draft-margin bin. The scalar class fits one temperature per model pair and target regime, then applies it to each row's supported draft logits. Within each replay panel, all four arms share the top-64 support and prefixes. The post hoc archive comparison favors the scalar in absolute overlap in every primary model-pair cell, even though changing the objective yields larger gains for B8. We test that ordering and the two objective effects on fresh prompts for two model pairs, changing both the prefix-generation settings and how target probabilities are recorded. The archived live comparison separately measures progress and recorded cost on the scalar policies' own trajectories.
+
+\paragraph{Related work.}
+\citet{leviathan2023,chen2023} establish exact speculative sampling and the role of overlap in acceptance. SpecTr extends coupling to multiple candidates \citep{sun2023}. DistillSpec studies total variation as a draft-training objective alongside forward KL and examines the role of training prefixes \citep{zhou2024}. TVP evaluates TV-based draft training and designs a loss for expected accepted length \citep{sharma2026}. \citet{xia2026} also optimize draft training for acceptance over a speculative window. \citet[Secs.~4--5 and Apps.~A.3--A.4]{liu2026} find that the draft models they study often assign less probability to agreed top candidates than their targets, consistent with draft underconfidence; they optimize scalar temperatures on validation replay using an accepted-length proxy (App.~A.3) and evaluate serving performance (App.~A.4). Their results motivate sharpening as an explanation for the colder fits observed here. Contemporaneously, \citet{pan2026} derives the same single-token survival-slope optimality condition (with boundary qualification) and closely related binary median-versus-mean examples exhibiting both temperature orderings, focusing on cross-entropy rates for budgeted tree drafting. Our replay isolates a fitting-objective change by holding model weights, fit rows, prefixes, ordered support and feasible proposals fixed within each class. The water-filling rule specializes classical separable concave marginal allocation \citep{federgruen1986}. The primary theoretical contribution is the sharp fixed-summary conditional-mean lower frontier, its pointwise vertex extremizers, its common-floor extension, and the retained-support population bound.
+
+\section{Overlap and conditional proposals}
+For a prefix, let $p$ be the target sampling distribution and $q$ the proposal on the same vocabulary. Accept a draw $x\sim q$ with probability $\min\{1,p_x/q_x\}$. This contributes mass $\min(p_x,q_x)$ at $x$. Rejection has mass $1-\sum_x\min(p_x,q_x)$, equal to the mass of $(p-q)_+$. Sampling the replacement from that normalized residual recovers $p$ exactly, including target mass outside the proposal support. Thus one-step acceptance is
+\begin{equation}
+ A(p,q)=\sum_x\min(p_x,q_x)=1-\tfrac12\lVert p-q\rVert_1
+ \label{eq:overlap}
+\end{equation}
+for normalized distributions. The proposal used in the acceptance ratio must be the distribution actually sampled. This property applies conditionally at every verified prefix.
+
+Condition on a summary and write $P$ for the resulting random target vector on $K$ coordinates. Coordinates can be token identities or context-specific draft ranks, with rank probabilities mapped back to token identities before sampling. Write $\A(q)=\E A(P,q)$ and $\mu=\E P$. The same overlap objective is well defined on the retained coordinates of a sub-probability $P$. The minimizer of $-\sum_j \mu_j\log q_j$ is $q=\mu/\sum_j\mu_j$ for positive total mass, by the usual cross-entropy decomposition with the normalized mean. Every proposal ties when $\mu=0$. For full-simplex $P$, $q=\mu$.
+
+\begin{theorem}[Sharp frontier for the conditional mean]
+\label{thm:frontier}
+Let $P$ lie in the full $V$-coordinate simplex, $V\ge2$, with $P_j\ge t/V$ almost surely for $0\le t<1$. Let $a=\max_q \A(q)$, $M=\A(\E P)$, and $D=1+(V-1)t$. Then $a\in[D/V,1]$ and the sharp lower frontier is
+\begin{equation}
+ M\ \ge\ F_t(a)
+ = t+\frac{(a-t)^2+(1-a)^2/(V-1)}{1-t}.
+ \label{eq:frontier}
+\end{equation}
+The largest possible additive gap is $(1-t)(V-1)/(4V)$, and the largest ratio $a/M$ is $(1+\sqrt{V/D})/2$.
+\end{theorem}
+\begin{proof}
+First take $t=0$ and set $S_j(u)=\Prb(P_j>u)$. The identity $\E\min(P_j,x)=\int_0^x S_j(u)\,du$ gives $\int_0^1 S_j=\mu_j$. The indicator $I_j$ of $[0,\mu_j]$ has the same integral as $S_j$. By monotonicity, $(I_j(u)-S_j(u))(S_j(u)-S_j(\mu_j))\ge0$ for every $u$. Integrating and using $\int_0^1(I_j-S_j)=0$ gives
+\[
+ M=\sum_j\int_0^{\mu_j}S_j(u)\,du
+   \ \ge\ \sum_j\int_0^1 S_j(u)^2\,du.
+\]
+Let $q^*$ maximize $\A$ and take the disjoint union of the intervals $[0,q_j^*]$ across coordinates. Its length is one and its integrated survival is $a$. The complementary intervals $(q_j^*,1]$ have total length $V-1$ and integrated survival $1-a$, since $\sum_j\mu_j=1$. Applying Cauchy--Schwarz separately on the two regions gives
+\[
+ \sum_j\int_0^1 S_j(u)^2\,du
+ \ \ge\ a^2+\frac{(1-a)^2}{V-1}.
+\]
+A uniform proposal gives at least $1/V$ overlap with any simplex target, and overlap is bounded above by one. For every $a\in[1/V,1]$, take a law supported on one-hot targets with weights $a$ and $(1-a)/(V-1)$ for each of the other $V-1$ vertices. Under this law $\A$ is linear in $q$, so a modal vertex attains $a$. Its conditional-mean proposal is the vector of weights and achieves their sum of squares.
+
+For $t>0$, one can choose an optimum with $q_j\ge t/V$ everywhere. Moving mass from a coordinate above the floor to one below it gains one unit of overlap per unit moved at the recipient and loses at most one at the donor. Subtract the common floor from target and proposal, then divide by $1-t$. This maps the problem to the unconstrained simplex and transforms overlap by $u\mapsto t+(1-t)u$. The transformed one-hot laws attain equality. Writing $F_t(a)=(Va^2-2Da+D)/((V-1)(1-t))$, the additive gap has its maximum at $a=(1+D/V)/2$. The derivative of $a/F_t(a)$ changes sign at $a=\sqrt{D/V}$. Substitution yields the stated extrema.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\linewidth]{frontier.pdf}
+\caption{Sharp lower frontier of conditional-mean overlap at a given optimal overlap. Transformed one-hot laws attain each colored curve. Markers show the largest additive gap for each setting. The floor $t/V$ restricts the feasible domain and reduces that gap. The curves concern full-simplex targets.}
+\label{fig:frontier}
+\end{figure}
+
+At $t=0$ the worst-case additive gap approaches $1/4$ with dimension, while the maximum ratio grows as $(\sqrt V+1)/2$. A fixed positive total floor keeps that ratio bounded as $V$ grows. Figure~\ref{fig:frontier} illustrates the dependence on dimension and floor. The theorem conditions on a fixed summary, permits any simplex proposal at that summary value, and uses the full target mass in the survival integral.
+
+\paragraph{A bound for retained target mass.}
+Let $P$ be a $K$-coordinate sub-probability with $K\ge2$, mean $\mu=\E P$, and expected retained mass $m=\sum_j\mu_j>0$. Let $u=\mu/m$ and $a=\max_{q\in\Delta_K}\E A(P,q)$, where $\Delta_K$ is the $K$-coordinate simplex. Then
+\begin{equation}
+ \E A(P,u)\ \ge\ a^2+\frac{(m-a)^2}{K-1}.
+ \label{eq:retained}
+\end{equation}
+Since $m\le1$, we have $u_j\ge\mu_j$ for every coordinate. With the survival functions from Theorem~\ref{thm:frontier}, monotonicity of the integration limit and the coordinatewise survival inequality at $\mu_j$ give
+\[
+ \E A(P,u)
+ \ \ge\ \sum_j\int_0^{\mu_j}S_j(v)\,dv
+ \ \ge\ \sum_j\int_0^1 S_j(v)^2\,dv.
+\]
+For a maximizing $q^*$, the disjoint coordinate intervals $[0,q_j^*]$ have total length one and integrated survival $a$. Their complements have total length $K-1$ and integrated survival $\sum_j\mu_j-a=m-a$. Applying Cauchy--Schwarz on each region yields \eqref{eq:retained}. At $m=1$ this recovers the full-simplex frontier for $t=0$. The retained-mass bound applies to the population normalized mean and unrestricted population optimum within a fixed conditional law. In replay, we compare proposals frozen after finite calibration and scored on held-out prompts. The scalar fits also restrict the proposal to a fixed temperature grid.
+
+\begin{theorem}[Conditional quantile water-filling]
+\label{thm:kkt}
+For $P\in[0,1]^K$, a simplex vector $q$ maximizes $\A$ if and only if there is $\lambda\in[0,1]$ such that
+\[
+ \Prb(P_j>q_j)\le\lambda\quad(q_j<1), \qquad
+ \lambda\le\Prb(P_j\ge q_j)\quad(q_j>0).
+\]
+\end{theorem}
+\begin{proof}
+Let $S_j(u)=\Prb(P_j>u)$. Then $\E\min(P_j,x)=\int_0^x S_j(u)\,du$ is concave, with right derivative $\Prb(P_j>x)$ and left derivative $\Prb(P_j\ge x)$ on the respective sides of the domain. At an optimum, a feasible infinitesimal transfer from any positive donor to an unsaturated recipient has nonpositive directional derivative. Thus the largest eligible right slope is at most the smallest eligible left slope. The same-coordinate comparison follows from concavity. Conversely, any common $\lambda$ in this interval bounds each coordinate's objective change above by $\lambda$ times its allocation change. Summing gives zero because the simplex budget is fixed.
+\end{proof}
+
+A strict slope difference at an allocation admits an improving transfer from donor to recipient. A coordinate with $\Prb(P_j>0)<\lambda$ receives zero mass. This characterization specializes separable concave marginal allocation \citep{federgruen1986} and coincides with the single-token survival-slope condition in \citet{pan2026}. Empirically, sort the target values at each coordinate and form segments between successive breakpoints, starting at zero. A segment has length equal to the breakpoint difference and slope equal to the fraction of calibration rows above its interior. Fill segments in decreasing slope order up to total length one, breaking ties deterministically while keeping earlier segments of a coordinate first. If positive-slope segments exhaust first, distribute the residual on zero-slope segments. The resulting empirical quantile water-filling (EQWF) solution is exact by Theorem~\ref{thm:kkt}, with $O(nK\log(nK))$ time and $O(nK)$ storage for $n$ rows. Keeping both one-sided slopes handles atoms at zero and at other breakpoints.
+
+\begin{theorem}[Independent calibration draws]
+\label{thm:dkw}
+For a fixed conditional law, let $\widehat q_n$ maximize empirical overlap on $n$ independent, identically distributed target vectors with $K$ coordinates. Then for $0<\delta<1$, with probability at least $1-\delta$,
+\[
+ \A(q^*)-\A(\widehat q_n)\le
+ \sqrt{2\log(2K/\delta)/n}.
+\]
+\end{theorem}
+\begin{proof}
+Apply Massart's Dvoretzky--Kiefer--Wolfowitz inequality \citep{massart1990} to each marginal. A union bound gives
+\[
+ \max_j\sup_u|\widehat S_j(u)-S_j(u)|\le\sqrt{\log(2K/\delta)/(2n)}=\eta.
+\]
+Coordinates within a vector may be dependent. Integration over intervals of total length one gives $\sup_q|\widehat\A(q)-\A(q)|\le\eta$. Empirical optimality bounds the regret by $2\eta$.
+\end{proof}
+
+\paragraph{A warmer overlap optimum is possible.}
+For two ranks with a positive fixed draft logit margin, the first-rank probability decreases strictly with draft temperature, from one toward $1/2$. With target first-rank probability $11/20$ with weight $3/4$ and $19/20$ with weight $1/4$, overlap maximization chooses the median $11/20$ (absolute error), and cross-entropy chooses the mean $13/20$. The first-rank probability $3/5$ is between them. Relative to a reference temperature giving $3/5$, the continuous overlap optimum warms and the cross-entropy optimum cools (see also \citet{pan2026} for closely related binary median-versus-mean constructions demonstrating both temperature orders). A grid that includes the two optima gives the same order. The example establishes a mathematical possibility under a fixed margin.
+
+\section{Archive replay design}
+\label{sec:replay}
+\paragraph{Archive and estimand.}
+The archive contains 80,567 token positions from 160 prompts shared by four draft--target pairs (Appendix~\ref{app:models}). Math, code, science QA, and open-ended prompts come from GSM8K, sanitized MBPP, ARC-Challenge, and Dolly 15k, respectively. The archived hash ordering assigns ten prompts per domain to the pilot and thirty to the formal split. The prefixes were collected via \texttt{generate()} with \texttt{temperature=0.8} and \texttt{top\_p=1.0} set, inheriting any remaining checkpoint generation defaults (exact resolved generation configurations were not logged), with up to 128 generated positions per prompt. Replaying other target temperatures scores those target laws on these fixed realized prefixes.
+
+For target temperature $T>0$ and no nucleus truncation, we reconstruct aligned target masses as $\exp(z_{ir}/T-\ell_i(T))$, where $z_{ir}$ is the stored float16 target logit for draft rank $r$ and $\ell_i(T)$ is the stored full-vocabulary log-partition. We use binary64 for this calculation and scale rows with reconstructed mass above one by their row sum, correcting residual floating-point excess if needed. The mass removed measures the clipping adjustment. Bounding the change in a frozen-policy gap from the original probabilities would require control of errors at individual ranks, since one coordinate can gain mass while another loses it. Greedy rows record whether and where the target argmax is present. Nucleus replay uses stored log-partitions and threshold membership inferred from rounded logits. Appendix~\ref{app:secondary} quantifies its sensitivity.
+
+For a clipped row $p_i$ and a normalized proposal $q_i$ on the same 64 ranks, define
+\[
+ S_i=\sum_r p_{ir},\qquad A_{64,i}=\sum_r\min(p_{ir},q_{ir}),
+ \qquad U_i=\sum_r(p_{ir}-q_{ir})_+=S_i-A_{64,i}.
+\]
+The two arms of a pair use the same $S_i$. Every overlap gain equals a reduction of within-support uncovered mass $U_i$ row by row. The reconstructed outside mass $1-S_i$ contributes the same deficit to both arms. We retain the target rows as sub-probabilities because renormalizing inside the support would change the estimand. The archive omits complete unrounded target probabilities.
+
+\paragraph{Same-class fits.}
+Fit one policy per model pair and target regime on all 40 pilot prompts, with equal weight per calibration token. B8 splits the draft's top-1 minus top-2 logit margin at calibration octiles, deduplicates cuts, removes boundaries producing empty bins, and assigns boundary ties to the upper bin. EQWF B8 allocates by Theorem~\ref{thm:kkt}. KL-Mean B8 normalizes the pooled target mass in the same bin. Both use a uniform proposal for zero total target mass. The midpoint diagnostic averages the fitted proposals within each bin before any formal scoring.
+
+For the scalar class, $q_i(\tau)=\operatorname{softmax}(d_i/\tau)$ on the stored 64 draft logits $d_i$. KL-Temp minimizes weighted forward cross-entropy and TV-Temp maximizes overlap. On sub-probability rows, maximizing overlap also minimizes the $L_1$ distance because $\lVert p_i-q_i\rVert_1=S_i+1-2A_{64,i}$. The 20-point grid and fitting tie rule are given in Appendix~\ref{app:models}. Each policy freezes a single scalar for its model pair and target regime. Identical selected scalars would define identical proposals and yield exactly zero paired gain on fixed rows. Restricted TV-Temp is fit on the same rows with $\tau\le\tau_{\mathrm{KL}}$. The warmer subset is defined solely using the calibration optima.
+
+\paragraph{Inference and audit history.}
+The progression pilot (E001) fit on 20 prompts and scored on another 20, each domain balanced. Earlier archive work had already scored its evaluation prompts. At $T=0.5$ and $1.0$, B8 gained 5.701 and 3.670 percentage points (pp), respectively, with paired 95\% intervals [5.516, 5.883] and [3.456, 3.885]. Scalar fitting gained 4.636 and 2.473 pp with intervals [4.352, 4.947] and [2.249, 2.672]. The pilot passed its progression criteria on this reused split.
+
+E002 and E003 scored the formal corpus and were invalidated under the locked protocol. E002 aliased the B8 reference to the production path, defeating the mandatory independent check. E003 ran an undeclared verification script. E004 refit and rescored using locked sources, independent B8 and aggregation checks, and the same formal estimand and thresholds. It is one compliant recomputation on 120 prompts disjoint from its 40 fit prompts. The invalid runs had already exposed the nominal evaluation scores. Both E004 seed entries share the same deterministic replay.
+
+For each contrast, we pool token-level paired differences within each model pair and average the four model-pair ratios with equal weight. Each of 2,000 paired bootstrap draws samples 30 whole prompts with replacement per domain and uses the same multiplicities for every family, regime, and policy. We recompute the ratios before taking linear 2.5th and 97.5th percentiles. The intervals describe prompt-composition uncertainty under within-domain resampling, conditional on the frozen fits and four model pairs. They exclude calibration and model-selection uncertainty. We test the locked conjunction of four cells, each requiring a point gain of at least 2.0 pp (B8) or 1.5 pp (scalar) and an interval lower bound strictly above zero. Reported intervals are cellwise.
+
+\section{Archive replay results}
+\begin{table}[t]
+\centering
+\caption{E004 overlap on 120 formal prompts. Arm levels are percentages. All four primary contrasts meet their minimum point gain and positive lower-bound criteria. The bottom two intervals are descriptive.}
+\label{tab:primary}
+\small
+\begin{tabular}{lrrrrrl}
+\toprule
+Comparison & $T$ & First arm & Second arm & Gap (pp) & Min. (pp) & Paired 95\% interval (pp)\\
+\midrule
+EQWF B8 vs. KL-Mean B8 & 0.5 & 79.078 & 73.393 & 5.685 & 2.0 & [5.543, 5.829]\\
+EQWF B8 vs. KL-Mean B8 & 1.0 & 78.614 & 74.798 & 3.816 & 2.0 & [3.684, 3.948]\\
+TV-Temp vs. KL-Temp & 0.5 & 79.278 & 74.922 & 4.357 & 1.5 & [4.197, 4.516]\\
+TV-Temp vs. KL-Temp & 1.0 & 79.394 & 77.139 & 2.256 & 1.5 & [2.145, 2.368]\\
+\midrule
+\multicolumn{7}{l}{Post hoc cross-class comparison}\\
+EQWF B8 vs. TV-Temp & 0.5 & 79.078 & 79.278 & $-0.201$ & -- & [$-0.234$, $-0.169$]\\
+EQWF B8 vs. TV-Temp & 1.0 & 78.614 & 79.394 & $-0.780$ & -- & [$-0.840$, $-0.728$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four formal comparisons pass (Table~\ref{tab:primary}). All four model pairs have positive point estimates in both classes and regimes. Average outside mass is 0.426\% and 0.706\% at $T=0.5$ and $1.0$. The score audit checks the numerical implementation of the algebraic identity $U_i=S_i-A_{64,i}$. The atom-aware slope check applies to the empirical target distribution in each calibration bin and certifies fit optimality there. The held-out overlap differences measure transfer of those frozen allocations to the archived evaluation rows. The independent B8 audit covers 32 family--temperature--method--split cells and 322,268 method--row comparisons. Maximum absolute errors for per-rank probabilities and overlap are $4.44\times10^{-16}$ and $7.77\times10^{-16}$, respectively, and a perturbed-proposal control is detected. E004's independent aggregation reproduces all 12 primary endpoints and points within $9\times10^{-16}$ pp.
+
+\paragraph{Absolute overlap across classes.}
+The larger B8 objective gain starts from a lower cross-entropy baseline at both temperatures. In a post hoc comparison using the primary estimator and shared prompt draws, EQWF B8 finishes 0.201 pp behind TV-Temp at $T=0.5$ and 0.780 pp behind at $T=1.0$ (Table~\ref{tab:primary}). All eight model-pair-by-temperature point estimates favor the scalar (Appendix~\ref{app:models}). B8 uses the draft logits to select and order the support, then assigns the same rank probabilities to every row in a margin bin. TV-Temp fits one parameter but rescales the full row-specific logit vector on those ranks. The ranking compares these two implementations jointly with their differing access to row information and their differing parameter counts.
+
+\paragraph{Moving partway toward the overlap optimum.}
+Calibration B8 gains (5.709 and 3.869 pp) are close to the held-out gains. The frozen midpoint improves overlap by 3.277 and 2.407 pp (paired intervals [3.204, 3.353] and [2.345, 2.470]), retaining 57.6\% and 63.1\% of the endpoint gains. Concavity gives the algebraic inequality $\A((q_{\mathrm{CE}}+q_{\mathrm{EQWF}})/2)\ge(\A(q_{\mathrm{CE}})+\A(q_{\mathrm{EQWF}}))/2$ for each fixed evaluation distribution. Thus, when the endpoint improves, at least half of that gain is guaranteed at the midpoint. The empirical magnitudes and the absence of midpoint overshoot in the 28 family--regime cells describe the benefit of a smaller reallocation. Removing the 24 live prompts from formal replay increases the four point gains by only 0.039 to 0.084 pp. This sensitivity retains the same fits.
+
+\paragraph{All overlap-fitted scalars are colder.}
+All 28 archived family--regime cells select a strictly colder TV-Temp than KL-Temp on the tested grid. The colder-or-equal rule recovers every choice. The fit-defined warmer subset is empty, so a gain specific to warmer optima remains unevaluated on real prompts. The binary example establishes mathematical possibility.
+
+\paragraph{Prequential replay updates reduce average overlap.}
+The archived prediction that updating on earlier rows would improve over frozen initialization fails for the two tested policies. At $T=0.5$ and $1.0$, prequential exact margin-bin EQWF changes overlap by $-0.268$ [$-0.323$, $-0.213$] and $-0.286$ [$-0.329$, $-0.243$] pp. Prequential pooled coordinatewise quantile water-filling (CQWF) changes overlap by $-0.081$ [$-0.119$, $-0.050$] and $-0.033$ [$-0.041$, $-0.025$] pp. These descriptive paired intervals use fixed replay prefixes, with updates reset at each prompt. The archived live updates use reached-position feedback and carry state across prompts within each seed.
+
+\paragraph{Other descriptive ablations.}
+Reducing EQWF from eight bins to one costs 1.203 and 3.692 pp in the primary regimes, whereas increasing from eight to sixteen changes overlap by $-0.016$ and $+0.018$ pp. The TV scalar with the proposal further truncated to top 16 changes overlap by approximately zero and $-0.021$ pp with the scalar held fixed. Probability-bin quantile water-filling with a separate top-rank table gains 0.209 and 6.875 pp relative to pooled probability bins. Appendix~\ref{app:secondary} describes these policies, cross-domain transfer and calibration-size sensitivity.
+
+\section{Fresh replay at target temperature 1.0}
+\label{sec:fresh}
+The fresh panel uses the same Qwen3 and OLMo-2 checkpoint revisions as the archive, chosen because they bracketed the post hoc archive scalar lead at $T=1.0$ (0.336 and 1.223 pp). We verified separation by prompt ID and normalized text between the archive, engineering pilot, main fit and main evaluation splits. The two pairs share 40 fit and 48 evaluation prompts with 10 and 12 prompts per domain, respectively. Within each pair, all policies score the same rows on the same ordered draft top-64 support. Each prefix trajectory comes from \texttt{generate()} with \texttt{temperature=1.0} and \texttt{top\_p=1.0} set while inheriting remaining checkpoint defaults; because exact resolved generation configurations were not logged and checkpoint defaults may include top-$k$ filtering (e.g., the public Qwen3-8B configuration on \texttt{main} sets \texttt{top\_k=20}), the collection law is only partly recorded and we do not claim verified unfiltered or fully on-policy generation. For scoring, we normalize the BF16 target model's untruncated $T=1.0$ logits across the full vocabulary in binary64 before storing the gathered probabilities, retaining their original scale within the top 64. Thus the fresh panel establishes full-vocabulary $T=1.0$ overlap scoring on the shared realized prefixes, free of archive float16 rounding and top-64 renormalization. In addition, the runner collected all rows before running the effect-blind engineering pilot gate (which passed prior to main fitting and scoring), and immutable dataset revision pins and a separately timestamped pre-collection lock are unavailable; Appendix~\ref{app:fresh} and \path{provenance.json} document these protocol limits and reconcile the source JSON's empty \texttt{deviations} list while preserving its original SHA-256 digest.
+
+We fit the same four arms as in the archive, using equal token weight, fit-only margin octiles shared by the two B8 arms and the original shared scalar grid. The fit and evaluation row counts are 4,939 and 6,025 for Qwen3 and 5,002 and 5,949 for OLMo-2. The fits were serialized and hashed before main overlap scoring. For each of 2,000 paired bootstrap draws we resample 12 whole evaluation prompts per domain with replacement, sharing the draw across policies and pairs. We pool tokens within each pair, then average the pair estimates equally. The percentile intervals are cellwise and conditional on the fitted policies and the two tested pairs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{empirical_summary.pdf}
+\caption{Summary of empirical contrasts with 95\% paired prompt-cluster bootstrap intervals and individual model-pair point estimates (dots). \textbf{(a)} Held-out within-class objective gains (EQWF B8 minus KL-Mean B8; TV-Temp minus KL-Temp) and cross-class differences (EQWF B8 minus TV-Temp) across the 4-pair archive ($T=0.5, 1.0$) and 2-pair fresh full-precision ($f64$, $T=1.0$) panels. \textbf{(b)} Archived live GB300 TV-Temp minus KL-Temp capped committed progress gains (tokens per verifier round) across all three live regimes.}
+\label{fig:empirical}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Fresh replay arm levels (\%) and paired contrasts (pp) with prompt-bootstrap 95\% intervals. Both pairs use the same 48 evaluation prompts. The aggregate weights each pair equally.}
+\label{tab:fresh}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Qwen3 & OLMo-2 & Equal-pair average\\
+\midrule
+\multicolumn{4}{l}{Absolute overlap (\%)}\\
+EQWF B8 & 76.336 [75.050, 77.624] & 76.982 [75.375, 78.574] & 76.659 [75.365, 77.924]\\
+KL-Mean B8 & 71.208 [70.009, 72.460] & 73.829 [72.429, 75.206] & 72.518 [71.377, 73.672]\\
+TV-Temp & 76.741 [75.503, 77.978] & 78.301 [76.777, 79.791] & 77.521 [76.295, 78.723]\\
+KL-Temp & 73.772 [72.523, 75.070] & 76.274 [74.804, 77.756] & 75.023 [73.822, 76.249]\\
+\midrule
+\multicolumn{4}{l}{Paired contrasts (pp)}\\
+EQWF B8 $-$ KL-Mean B8 & 5.128 [4.777, 5.468] & 3.154 [2.829, 3.463] & 4.141 [3.893, 4.392]\\
+EQWF B8 $-$ TV-Temp & $-0.405$ [$-0.531$, $-0.281$] & $-1.318$ [$-1.475$, $-1.161$] & $-0.862$ [$-0.980$, $-0.737$]\\
+TV-Temp $-$ KL-Temp & 2.969 [2.622, 3.288] & 2.026 [1.756, 2.282] & 2.498 [2.287, 2.703]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Outcomes against planned numerical rules.}
+Evaluated against the numerical thresholds and ranking rule specified in the prior fresh-prompt plan (subject to the documented execution limits above), the equal-pair B8 gain is 4.141 pp [3.893, 4.392], exceeding the 2.0 pp point threshold with a positive lower endpoint. EQWF B8 minus TV-Temp is $-0.862$ pp [$-0.980$, $-0.737$]; its strictly negative upper endpoint supports the scalar ordering from the archive (whereas a positive lower endpoint would favor B8 and an interval crossing zero would leave the ranking unresolved). The secondary scalar gain is 2.498 pp [2.287, 2.703], exceeding its 1.5 pp point threshold with a positive lower endpoint. The individual pair contrasts agree in sign with all three aggregate contrasts (Table~\ref{tab:fresh}, Figure~\ref{fig:empirical}a).
+
+As in the archive, the B8 objective gain is larger than the scalar gain in each pair, while TV-Temp has the higher absolute overlap because it rescales each row's ordered draft logits rather than sharing one rank vector per margin bin. Qwen3 selects KL/TV temperatures of 1.20/0.55 and OLMo-2 selects 1.20/0.80. The fit-defined warmer subset remains empty. Mean outside mass is 0.861\% for Qwen3 and 0.894\% for OLMo-2. These results show that both objective gains and the cross-class ordering persist when scoring full-vocabulary $T=1.0$ target logits on the realized fresh prefixes for these two pairs; the separate contributions of prompt change, binary64 storage and prefix generation remain unidentified.
+
+\section{Archived live decoding}
+\label{sec:live}
+The GB300 archive contains $4\times3\times6\times2\times24=3{,}456$ rollouts (model pairs, regimes, methods, seeds, prompts), with at most five draft positions per round and a nominal 96-token cap. The 24 prompts are the first six formal prompts per domain. Our primary live contrast is the archived temperature pair. The arms use the same draft top-64 support rule and frozen pilot scalars. The runner's fit uses float32 arithmetic and clips proposal probabilities below $10^{-12}$ before taking the cross-entropy log. Each arm generates its own prefixes. We pair records by model pair, regime, seed and prompt, pool numerators and denominators within each arm and model pair on mutually eligible records, then average the four differences. Each regime has 192 matched eligible pairs for both rounds and wall time. A separately initialized 2,000-draw bootstrap samples six whole prompts per domain, carrying both seeds and all matched records and recomputing the ratios.
+
+\paragraph{Verifier work and committed progress.}
+Let $R$ be verifier rounds after the initial target token, $N$ the sum of accepted draft tokens as counted by the verifier, and $G$ the number of generated tokens including the initial token. Verifier accounting counts $R+N$ post-initial tokens. The actual number committed is $G-1$. Define $E=R+N-(G-1)$ and $C=\max(G-96,0)$. The capped count $\min(G,96)-1=R+N-E-C$ deducts cap overruns while preserving the recorded rounds and wall times. Five Qwen2.5 records have positive $E$, consistent with EOS truncation in the runner. EOS positions and token IDs are unavailable. Across all methods, 2,425 records produce 97 tokens when a final accepted block adds a bonus token. There are zero records with zero verifier rounds.
+
+\begin{table}[t]
+\centering
+\caption{Live scalar comparison (TV-Temp minus KL-Temp). The three progress columns are in tokens per verifier round. Throughput is as-run post-initial tokens per recorded verifier-loop wall second. Intervals are paired 95\% prompt-bootstrap intervals.}
+\label{tab:live}
+\small
+\begin{tabular}{ccrrll}
+\toprule
+$T$ & Top-$p$ & Verifier gain & As-run gain & Capped gain [interval] & Throughput gain [interval]\\
+\midrule
+0.5 & 1.0 & 0.2702 & 0.2707 & 0.2655 [0.1984, 0.3299] & $+1.452$ [$+1.050$, $+1.838$]\\
+1.0 & 1.0 & 0.1352 & 0.1352 & 0.1322 [0.0824, 0.1909] & $+0.577$ [$+0.285$, $+0.891$]\\
+1.0 & 0.9 & 0.1876 & 0.1876 & 0.1877 [0.1258, 0.2544] & $-1.100$ [$-1.483$, $-0.705$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three capped progress intervals lie above zero (Table~\ref{tab:live}, Figure~\ref{fig:empirical}b). At $(T,\text{top-}p)=(0.5,1)$ the cap-adjusted rates are 3.520 versus 3.254 tokens per round. The corresponding rates are 3.498 versus 3.366 and 3.540 versus 3.352 in the other two regimes. In the cold regime the TV and KL arms have total $E$ of 0 and 3, respectively. In the other regimes both totals are zero. Cap deductions for TV versus KL are 143 versus 126, 144 versus 133, and 136 versus 144. The accounting adjustments preserve the positive differences. On the same 24 prompts the fixed-prefix replay gains are 4.120, 2.104, and 2.722 pp (the last uses the nucleus proxy). These scores and the realized progress use different units and distributions over prefixes.
+
+\paragraph{Position exposure.}
+At draft position $j$, survival is accepts at $j$ per round, exposure is actual trials at $j$ per round, and conditional acceptance is accepts at $j$ per trial there. Per-position survival contributes directly to $N/R$. Exposure at later positions requires previous accepts and enough remaining budget. TV-Temp improves first-position survival and fifth-position exposure in all three regimes (Table~\ref{tab:positions}). The fifth-position conditional difference has an interval above zero only in the cold regime. Later-position exposure therefore supplies information beyond conditional acceptance on the selected subset of reached positions.
+
+\paragraph{Throughput and comparison limits.}
+Throughput uses $\sum (G-1)/\sum\mathrm{wall\_s}$ within each eligible arm and model pair. The runner's loop timer excludes prefill and initial-token generation. Under nucleus sampling, TV-Temp gains $0.1877$ capped committed tokens per round, while its loop rate of 18.281 tokens/s trails KL-Temp's 19.382 tokens/s by 1.100 tokens/s (paired 95\% interval $[-1.483,-0.705]$). This contradicts the archived prediction of higher throughput in all three regimes. Table~\ref{tab:nucleus-pairs} shows positive capped-progress point estimates in all four pairs. DeepSeek-R1-Distill-Qwen had the sole negative throughput difference. Post hoc, averaging the three other pairs gives $+1.011$ tokens/s (paired 95\% interval $[0.582,1.446]$). This descriptive sensitivity uses the same eligible arm records, paired prompt draws and seed grouping. The four-pair comparison remains the main estimand. In the nucleus condition TV-Temp takes 0.317 s more draft time per rollout on average, with 0.00237 s more shaping time inside the draft timer. The nested timers and pair differences leave the cause of the slowdown unresolved. The archive ran regimes and methods in fixed order (Matched, KL-Temp, TV-Temp, EQWF, CQWF, Online-CQWF within each regime) with one Matched warmup per regime. Timing intervals are conditional on that schedule. The greedy cached target-only reference covered eight early prompts (six code, two math), with archived means of 13.34, 15.23, 15.65, and 17.66 tokens/s in model order. A paired speedup estimate would require a target-only reference with equivalent prompt, seed and sampling-condition coverage.
+
+\begin{table}[t]
+\centering
+\caption{Pair-level TV-Temp minus KL-Temp point estimates in the archived $T=1.0$, top-$p=0.9$ regime. Capped progress uses recorded verifier rounds. Throughput uses the recorded loop timer.}
+\label{tab:nucleus-pairs}
+\small
+\begin{tabular}{lrr}
+\toprule
+Model pair & Capped tokens/round & As-run tokens/s\\
+\midrule
+Qwen2.5 & $+0.1391$ & $+0.585$\\
+Qwen3 & $+0.1393$ & $+0.269$\\
+DeepSeek-R1-Distill-Qwen & $+0.1900$ & $-7.435$\\
+OLMo-2 & $+0.2827$ & $+2.180$\\
+\midrule
+Equal-weight four-pair average & $+0.1877$ & $-1.100$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the untruncated $T=1.0$ live regime, archived CQWF loses 0.2323 capped tokens per round versus Matched (paired interval [$-0.2955,-0.1699$]), and archived Online-CQWF gains 0.2761 versus CQWF ([0.2044, 0.3403]). The archived CQWF already separates the top rank from the rest. Matched uses full-vocabulary or nucleus support, archived EQWF uses top-1 draft-probability bins and an approximate staged solver, whereas exact replay B8 uses logit-margin bins and the exact empirical allocator, and the online implementation changes feedback, probability edges and fallback behavior. Online state resets per seed and carries across prompts in fixed order, with updates based on positions actually reached. These comparisons evaluate whole policies. The replay prequential ablation instead resets per prompt and observes fixed rows. The archived timers do not isolate online update costs.
+
+\section{Limitations and conclusion}
+The sharp frontier characterizes worst-case conditional-mean overlap for full-simplex targets and a common probability floor. The retained-mass inequality bounds population overlap on clipped support. The finite-sample regret bound assumes independent calibration vectors from a fixed conditional law. Replay rows within a prompt can be dependent, and the paired prompt bootstrap conditions on the frozen fits and model pairs.
+
+Overlap fitting improves both classes on the fit-disjoint archive and on the two fresh pairs when scoring full-vocabulary $T=1.0$ target distributions on the shared realized prefixes. TV-Temp achieves higher absolute overlap than EQWF B8 on both fresh pairs, echoing the post hoc archive ordering; this comparison reflects the scalar's access to row-specific rank logits. Broader model coverage, verified unfiltered on-policy trajectory generation, other sampling settings and gains at warmer TV optima remain open. Archive replay also depends on rounded logits and fixed $T=0.8$ prefix-generation settings with inherited defaults. Nucleus replay is particularly sensitive to cutoff reconstruction.
+
+The archived scalar policies improve committed progress per round under their respective live trajectories, while recorded loop throughput decreases in the four-pair nucleus regime. Timing is conditional on the archived schedule. A paired target-only speedup estimate and a matched live test of the exact B8 objective contrast remain open.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\small
+\section{Archive and fitting details}
+\label{app:models}
+\begin{table}[ht]
+\centering
+\caption{Model pairs and replay row counts. Checkpoint revisions and archive digests are recorded with the evidence.}
+\begin{tabular}{llrr}
+\toprule
+Model family & Draft $\rightarrow$ target & All rows & Formal rows\\
+\midrule
+Qwen2.5 Instruct & 0.5B $\rightarrow$ 14B & 19,879 & 14,978\\
+Qwen3 & 0.6B $\rightarrow$ 8B & 19,845 & 14,938\\
+DeepSeek-R1-Distill-Qwen & 1.5B $\rightarrow$ 14B & 20,480 & 15,360\\
+OLMo-2 Instruct & 0425-1B $\rightarrow$ 1124-7B & 20,363 & 15,337\\
+\midrule
+Total & & 80,567 & 60,613\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scalar grid is
+\[
+ \begin{split}
+ \{&0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,\\
+   &0.55,0.60,0.70,0.80,0.90,1.00,1.10,1.20,1.35,1.50\}.
+ \end{split}
+\]
+We select the smallest grid value whose calibration objective lies within $10^{-12}$ of the optimum. Margin cuts use linear quantiles and have infinite outer bounds. At the two primary temperatures the clipped target reconstruction scales 34,145 and 16,693 formal rows, respectively, with largest raw excess $3.94\times10^{-6}$ and $2.05\times10^{-6}$. These counts include all positive excesses. The B8 slope audit uses $10^{-12}$ near breakpoints and checks feasibility of the common slope to $10^{-10}$.
+
+\begin{table}[ht]
+\centering
+\caption{Formal within-class gains and exploratory B8-minus-TV-Temp gaps, all in pp. Columns headed $\tau$ give KL-Temp / TV-Temp.}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{4}{c}{$T=0.5$} & \multicolumn{4}{c}{$T=1.0$}\\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Model family & B8 & Scalar & $\tau$ & Gap & B8 & Scalar & $\tau$ & Gap\\
+\midrule
+Qwen2.5 & 5.284 & 4.459 & 1.00 / 0.40 & $-0.176$ & 3.371 & 2.275 & 1.10 / 0.70 & $-0.816$\\
+Qwen3 & 6.693 & 5.262 & 1.20 / 0.35 & $-0.068$ & 5.160 & 2.998 & 1.20 / 0.60 & $-0.336$\\
+DeepSeek-R1-Distill-Qwen & 5.229 & 3.942 & 1.00 / 0.40 & $-0.257$ & 3.471 & 1.703 & 1.10 / 0.70 & $-0.747$\\
+OLMo-2 & 5.533 & 3.765 & 1.00 / 0.45 & $-0.302$ & 3.263 & 2.046 & 1.20 / 0.80 & $-1.223$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Secondary replay panels}
+\label{app:secondary}
+\begin{table}[ht]
+\centering
+\caption{Equal-family overlap gains and average reconstructed outside mass in every replay regime. Nucleus rows use the stored-threshold proxy. Only the two untruncated primary regimes enter the formal decision.}
+\small
+\begin{tabular}{lrll}
+\toprule
+Target regime & Outside (\%) & B8 gain [95\% interval] (pp) & Scalar gain [95\% interval] (pp)\\
+\midrule
+Greedy & 0.378 & 8.883 [8.669, 9.115] & 7.321 [7.069, 7.587]\\
+$T=0.2$ & 0.385 & 7.343 [7.170, 7.530] & 5.988 [5.788, 6.194]\\
+$T=0.5$ & 0.426 & 5.685 [5.543, 5.829] & 4.357 [4.197, 4.516]\\
+$T=0.7$ & 0.490 & 4.832 [4.702, 4.971] & 3.288 [3.156, 3.424]\\
+$T=1.0$ & 0.706 & 3.816 [3.684, 3.948] & 2.256 [2.145, 2.368]\\
+$T=0.7$, top-$p=0.9$ & 40.794 & 3.814 [3.710, 3.916] & 2.384 [2.283, 2.485]\\
+$T=1.0$, top-$p=0.9$ & 0.530 & 4.715 [4.581, 4.851] & 2.876 [2.757, 3.000]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nucleus replay keeps ranks whose scaled stored logits exceed or equal the stored threshold minus $10^{-6}$ and uses the stored nucleus log-partition. In sensitivity analyses we alter the membership mask using the strict threshold without the offset or midpoint endpoints to the adjacent float16 logits, keeping nominal proposals fixed. At $T=0.7$, the resulting changes to family-level gains range from $-3.692$ to $+4.416$ pp for B8 and $-2.043$ to $+2.715$ pp for scalars. At $T=1.0$ the ranges are $[-4.966,0]$ and $[-3.403,0]$ pp. The stored-threshold results are sensitive to cutoff reconstruction and cannot establish exact nucleus overlap.
+
+In replay, coordinatewise quantile water-filling (CQWF) groups coordinates using 16 calibration quantile bins of their draft probabilities (interior cuts use probabilities above $10^{-6}$). It estimates 101 target quantiles per group, with midpoint fallback for groups with fewer than five fit coordinates. It then selects or interpolates a common quantile level to meet the proposal budget, normalizes, and uses a top-rank point mass if estimated mass is near zero. The rank-stratified variant fits separate tables for the top rank and all other ranks using shared bin edges and fallback. Replay prequential variants rebuild after each 32 scored positions, using the most recent 256 rows of that prompt and reverting sparse groups to their frozen initial values. This supplies only previous-row feedback within each prefix trajectory.
+
+In leave-one-domain-out fitting, the 16 model-pair--destination-domain estimates range from 4.275 to 7.349 pp and 2.383 to 5.866 pp for B8 at $T=0.5$ and $1.0$, respectively. Scalar estimates range from 1.594 to 6.201 pp and $-0.0048$ to 4.390 pp. These are descriptive ranges from fits on the other three domains and scoring on formal prompts in the destination domain. For the calibration-size diagnostic, each model pair uses one fixed permutation of pilot rows and nested sizes 25, 50, 100, 250, 500, 1,000 and all available pilot rows. Relative to all-pilot B1 EQWF, 25 rows give equal-family formal overlap gaps of $-0.067$ and $-0.518$ pp, shrinking in magnitude to under 0.002 pp at 1,000 rows. These gaps are empirical differences relative to a finite reference. The population bound in Theorem~\ref{thm:dkw} uses independent draws and compares against a population optimum. The calibration curve does not test that bound.
+
+\section{Live position statistics}
+\begin{table}[ht]
+\centering
+\caption{Live position contrasts (TV-Temp minus KL-Temp). All entries are pp with paired 95\% intervals. Position-five exposure uses all rounds as denominator, while conditional acceptance uses actual trials at position five.}
+\label{tab:positions}
+\small
+\begin{tabular}{cclll}
+\toprule
+$T$ & Top-$p$ & Position 1 survival & Position 5 exposure & Position 5 conditional\\
+\midrule
+0.5 & 1.0 & 3.417 [1.828, 5.019] & 6.028 [4.544, 7.326] & 2.624 [0.552, 4.718]\\
+1.0 & 1.0 & 1.922 [0.731, 3.118] & 2.926 [1.520, 4.388] & 2.173 [$-0.278$, 4.598]\\
+1.0 & 0.9 & 2.352 [0.353, 4.289] & 4.335 [3.030, 5.700] & 0.292 [$-1.589$, 2.286]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The TV and KL arms have respectively 5,189/5,616, 5,224/5,434, and 5,161/5,448 total rounds across the three regimes. Position-five trials are respectively 2,005/1,828, 1,977/1,893, and 2,010/1,888 and position-five accepts are 1,684/1,487, 1,676/1,564, and 1,683/1,575. Rates average model-pair ratios, so dividing these pooled counts yields different weights than the reported estimator.
+
+\section{Fresh replay protocol and checks}
+\label{app:fresh}
+Prompts come from GSM8K main test, sanitized MBPP test, ARC-Challenge test and Dolly 15k train. Hash ordering within each domain allocates one prompt each to engineering fit and check, ten to main fit and twelve to main evaluation. The prompt builder excludes archive IDs and normalized texts, including comparisons against archive prompt bodies. The recorded normalization lowercases text and collapses whitespace. An independent check with the hash-matched 160-prompt bank confirmed zero collisions in IDs, normalized full text and normalized prompt bodies. Semantic near-duplicates remain possible. The fitted prompts and reference checks are recorded by ID. Dataset fingerprints and the selected prompt hashes identify the realized panel. Immutable dataset revision pins were absent from the loader calls. Tokenizers were loaded at the matching model revisions.
+
+\paragraph{Collection and engineering gate.}
+The runner collects all rows before applying the effect-blind engineering gate, whereas the protocol called for completing the pilot before the main collection. The gate passes before main fitting or policy scoring, as recorded in \path{driver.log}. The pilot uses up to 16 generated positions per prompt (64 fit and 64 check rows per pair). Main prompts use up to 128 positions or EOS. Generation uses the per-prompt seed $202612110+\text{prompt index}$, temperature 1.0 and top-$p=1$. The call inherits other generation defaults. The resolved generation configuration is unavailable, so whether generation sampled from the full-vocabulary $T=1.0$ law remains unverified. The replay scores use that full-vocabulary law on the realized prefixes.
+
+The models use the checkpoint revisions recorded in the archive. The runner compares draft and target tokenization on one formatted prompt per pair and uses common target token IDs for both forwards. Equal vocabulary widths are reported for both pairs. Ordered support is descending draft logit, with ascending token ID for ties, including ties at the cutoff. An independent check of the private row arrays confirmed descending logits, distinct in-range token IDs and the tie order across all 22,171 stored support rows. Verifying membership at the cutoff independently would also require the discarded draft logits. The engineering fixtures exercise tied slopes, atoms, collapsed or empty bins, zero target mass and residual mass after positive slopes run out.
+
+\paragraph{Numerical checks and fitting.}
+On the two pairs, the maximum absolute full-vocabulary normalization residual is $6.67\times10^{-15}$, the maximum scalar gather-probability discrepancy is $1.12\times10^{-16}$, and the pilot spot-check error in independently recomputing the full log-partition is at most $7.11\times10^{-15}$. The gather check recomputes exponentials from the stored aligned logits and the recorded partition. It covers every engineering row and the first and last row of each main prompt. A positive sub-probability excess below $6.67\times10^{-15}$ was retained as roundoff. All nonempty main B8 calibration bins pass the common-slope check and agree with the scalar reference allocator to $2.23\times10^{-16}$ or better. The archived grid and smallest-temperature tie rule select the scalar fits. An independent refit using the private row arrays agrees with the recorded B8 proposals to $1.7\times10^{-14}$ and the scalar grid objectives to $1.8\times10^{-15}$, and selects the same temperatures. For every main evaluation row, the audit recomputes bin assignment, scalar softmax and all four overlaps from the frozen fits with a separate scalar scoring path. Reported maximal absolute simplex, uncovered-mass identity and overlap discrepancies are below $10^{-15}$, $6\times10^{-16}$ and $8\times10^{-16}$, respectively.
+
+The analysis fixes PCG64 seed 20261211, visits domains lexicographically and draws from ascending fresh prompt indices within each domain. The supplied artifacts identify the code and realized splits, fits and analysis settings. A separately timestamped pre-collection lock of code and runtime caps, immutable dataset revision pins, and logged resolved \texttt{generate()} configurations are unavailable. The source file \path{fresh_replication_results.json} is preserved unmodified with its original SHA-256 digest; \path{provenance.json} reconciles its empty \texttt{deviations} list against these audited execution limits.
+
+\section{Evidence and reproducibility}
+For table aggregation, run the command below from the manuscript directory containing the source file, \path{reproduce_tables.py}, and \path{generate_empirical_figure.py}, passing the paths to the verified E004 artifacts and \path{supplement_v05}. This command was verified with Python 3.14.4 and NumPy 2.5.3, the versions recorded for E004 (in the staged review layout, pass the E004 artifact path \texttt{../experiment\_evidence/\allowbreak round\_04/\allowbreak implementation/\allowbreak artifacts} and \path{../experiment_evidence/supplement_v05}).
+\begin{verbatim}
+python3 -B reproduce_tables.py \
+  <path/to/round_04/implementation/artifacts> \
+  --fresh <path/to/supplement_v05>
+\end{verbatim}
+Figure~\ref{fig:empirical} is generated deterministically from the same verified inputs via:
+\begin{verbatim}
+python3 -B generate_empirical_figure.py \
+  <path/to/round_04/implementation/artifacts> \
+  <path/to/supplement_v05> empirical_summary.pdf
+\end{verbatim}
+The script takes the artifact directory as a required argument. If the manuscript sources and evidence have been filed separately, supply the actual paths to both evidence directories. The required positional path points to E004. The optional fresh path adds the full fresh replay table from its prompt-level CSV. The script reads \path{replay_prompt_scores.csv} and \path{live_rollout_audit.csv} and prints absolute arm levels, paired differences, interval endpoints and per-family differences for the primary replay and exploratory cross-class comparisons, as well as the secondary replay regimes, midpoint gains, prequential contrasts and scalar live progress, throughput and position statistics. The nucleus throughput row gives all four pair differences in model order. The live sensitivity block recomputes the descriptive three-pair average after omitting DeepSeek-R1-Distill-Qwen from the same bootstrap draws. Expected primary replay gains are 5.684602, 3.816276, 4.356890 and 2.255608 pp in Table~\ref{tab:primary} order. The exploratory gaps are $-0.200904$ and $-0.780243$ pp. Expected live capped gains are 0.265538, 0.132211 and 0.187743 tokens/round, with throughput differences of 1.451738, 0.576562 and $-1.100383$ tokens/s. The nucleus difference after omitting that pair is $+1.011035$ tokens/s with interval $[0.581731,1.446208]$.
+
+Replay joins policies by family, target regime and prompt index. For each contrast it estimates
+\[
+ \frac{100}{4}\sum_f\frac{\sum_i w_i(A_{fi}^{(1)}-A_{fi}^{(2)})}
+                                  {\sum_i w_i n_{fi}},
+\]
+where $A_{fi}^{(k)}$ is the sum of row overlaps for arm $k$ and $n_{fi}$ is the shared row count. The point uses $w_i=1$ and each bootstrap replicate uses its sampled multiplicities. Live joins by family, regime, seed and prompt, intersects eligibility by metric and pools counts or times within each arm and family. The replay and live streams separately initialize PCG64 with seed 42 and visit domains lexicographically, drawing from ascending archive prompt indices. The live stream holds both seeds together in each resampled prompt.
+
+The local \path{provenance.json} records full checkpoint identifiers as stored in corpus metadata, SHA-256 digests for the prompt bank, raw archives, metadata and collection sources, and recorded dependency versions. It also identifies the staged verifier reports and specifications for E001--E004 and records the verified artifact hashes for E001 and E004. The original collection used BF16 models on NVIDIA GB300, with PyTorch 2.9.1+cu130 recorded in corpus metadata. Exact versions of several original dependencies and independently resolved live checkpoint revisions are unavailable. The work uses private local evidence.
+
+Refitting and rescoring require the four private corpus NPZs, prompt bank and family metadata. Repeating the E004 verification also requires the four private live JSONLs, original collection sources and historical audit and round directories expected by \path{run_e004.py}. The source lock and tolerances are in \path{source_manifest.json} and \path{reconciliation_plan.json}. The E004 audit records a 98-second CPU attempt, and the outer execution manifest records 521 seconds. E004 produced 18 required artifacts with zero mandatory correctness errors. \path{source_reconciliation.json}, \path{b8_independent_audit.json}, \path{replay_reconciliation.json} and \path{live_reconciliation.json} document these checks. The E001 pilot statistics are in \path{pilot_prompt_scores.csv}.
+
+Regenerating the archives requires the original prompt bank or dataset snapshots, chat templates, tokenizers and checkpoint assets, the model and runner environment, \path{collect_spec_corpus.py}, \path{run_live_spec_gb300.py}, and the original seeds, device and run order. The incomplete dependency and live-checkpoint records limit exact regeneration. The staged CSVs provide prompt-level sufficient statistics for table aggregation. This aggregation check uses the saved archive scores. Archive regeneration remains outside the verification.
+
+For the fresh panel, \path{provenance.json} records the staged handoff digest, manifest, local collection and analysis code, logs, prompt bank, frozen fits, evaluation statistics and reported audits. All seven staged outputs listed in the fresh manifest match their source hashes. The table script reproduced all 21 fresh points and 42 interval endpoints to the displayed six-decimal precision. The two raw NPZs are retained in the private archive. Rerunning \path{run_fresh_replication.py} in analysis mode with the hash-matched private NPZs and the staged prompt bank and metadata reproduced byte-identical fits and prompt-level statistics. All summary values agreed within $3\times10^{-14}$ under the table aggregation environment above. Regeneration additionally requires the archived exclusion bank, matching dataset contents, chat templates, model and tokenizer revisions and the collection runtime (NVIDIA GB300, PyTorch 2.14.1+cu130, Transformers 5.19.0 and tokenizers 0.23.2 as recorded). The fresh analysis originally used Python 3.12.16 and NumPy 2.3.5.
+\end{document}

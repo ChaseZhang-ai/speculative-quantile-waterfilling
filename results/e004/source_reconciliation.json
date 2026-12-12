@@ -1,0 +1,720 @@
+{
+  "experiment_id": "E004",
+  "round": 4,
+  "passed": true,
+  "source_manifest_sha256": "80fb6682d749b56c7313bc4f10a1dfff2e8b702f13401229ab4b4c1eafd3cd8d",
+  "plan_sha256": "e4964770c8a23278b3aefcad1773e0f2fdc62bc783145c839cdd1a0edf065726",
+  "historical_provenance": {
+    "rounds": {
+      "E001": {
+        "source_sha256": {
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_01/execution_manifest.json": "87157694381f04f36f6a2ef7f1e8c23ba23d13bf907a8b1ef544a1a13a4fc8c7",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_01/implementation_audit.json": "713331b08e9dc5437ee799f8b6c5f5cb96e59579edca7d8435286a5a7865958d",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_01/evidence_validation.json": "b294503484a2259cfcfaa95e4b5dd08800fa1e13e4eadc0433d6da4d23d86cd5",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_01/interpretation.json": "4140c68233a141bd9af1519016745c6d4cf27fbaa5c4e6aafc2b18fb2ceb0d92",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_01/verifier_result.json": "61baa72fffe7185d62ec7f35d509a194cb4dd2be150ccf69e89eb93f7b61448b",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_01/experiment_spec.json": "65d48072458f7952f3bb012b887466fa3e2bf74176e51a186e86a45fcac74a68"
+        },
+        "evidence_collation_passed": true,
+        "interpretation_skipped": null,
+        "historical_exit_code": 0,
+        "implementation_protocol_compliance": "compliant"
+      },
+      "E002": {
+        "source_sha256": {
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_02/execution_manifest.json": "f3c6f3d7123e4f0b8deb9e80a86c273e5dafc626c5ace6efbe51bdf92981480f",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_02/implementation_audit.json": "4fcce4078c79af8e67817d9d50ce324199ecf5bd67a30a58b149000a0d78f5ce",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_02/evidence_validation.json": "85b5317121ba3167a67095f7183e68ade6fce3797e76271bf1c832ffff571239",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_02/interpretation.json": "4b555eefb361f684ec7ea86194e151888b378c13e263dfa504a6517e86c0d6a1",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_02/verifier_result.json": "fb814c82a4215fd0e6ac175edc795e6723af2b40a0165609d69c7cd942ef8523",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_02/experiment_spec.json": "5f022ff3ed9181859ee4f7a4c454ae93f0916f85db40b156be017cebc0e0b242"
+        },
+        "evidence_collation_passed": true,
+        "interpretation_skipped": "audit_invalid",
+        "historical_exit_code": 0,
+        "implementation_protocol_compliance": "invalid"
+      },
+      "E003": {
+        "source_sha256": {
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/execution_manifest.json": "e923aacdb97adcbb890101d9f370ffaa6f47530307a462fe22c18852d926c9f8",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation_audit.json": "b7b9fd4fb9d7ed6048bb915c995019be01ad4db03476cc9ae25057ef988b1268",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/evidence_validation.json": "c8d43960625ec31e53a71eaa1ac454447a40d75af268ec9d5cd12401b46c5e6c",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/interpretation.json": "9e0cb34083a7af0a31c145ccf5b01fdbb8f09c9d26e74ab424ec2864ea0cd29c",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/verifier_result.json": "65c7519e908319dd5004f29aaba5233a549d712d2a2c8d789489a6428dba9066",
+          "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/experiment_spec.json": "32c812e9a57bc116c5a2b21b7d359d62f212a67dc15fc14da1a9322568cdf82b"
+        },
+        "evidence_collation_passed": true,
+        "interpretation_skipped": "audit_invalid",
+        "historical_exit_code": 0,
+        "implementation_protocol_compliance": "invalid",
+        "historical_source_gap": "inputs/exp_prompt.md \u7b2c 13 \u884c\u8981\u6c42\u6240\u6709\u53ef\u8fd0\u884c\u7684 E003 \u4ee3\u7801\u5747\u5217\u4e3a\u58f0\u660e\u6e90\u7801\u3002../implementation/agent_output.log \u7b2c 54\u300161\u201362 \u884c\u663e\u793a\u5b9e\u9645\u521b\u5efa\u5e76\u8fd0\u884c\u4e86\u989d\u5916\u7684 scratch/verify_handoff.py\u3002\u8be5\u6587\u4ef6\u7b2c 82\u2013108\u3001110\u2013128 \u884c\u662f E003 \u4e13\u7528\u53ef\u6267\u884c\u6838\u9a8c\uff0c\u91cd\u65b0\u751f\u6210 2000 \u6b21\u62bd\u6837\u3001\u590d\u7b97\u56db\u4e2a\u9501\u5b9a\u5355\u5143\u7684\u533a\u95f4\u5e76\u6838\u5bf9 live \u6574\u6570\u8d26\u3002execution_result.json \u7b2c 3 \u884c\u5c06 deviations \u7559\u7a7a\uff0c\u7b2c 83\u201386 \u884c\u53ea\u58f0\u660e formal.py \u548c b8_reference.py\u3002\u9996\u8f6e\u7f3a\u5c11\u56db\u4e2a UCB \u540e\u91cd\u8dd1\u7684\u8fc7\u7a0b\u5df2\u53e6\u89c1 formal_audit.json \u7b2c 1011027 \u884c\u8d77\u7684 attempt_history\uff0c\u6700\u540e\u4ea4\u4ed8\u542b\u56db\u4e2a UCB\u3002"
+      }
+    },
+    "historical_e003_source_inventory": [
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/formal.py",
+        "sha256": "e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Production replay reused with E004 orchestration adaptations"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/b8_reference.py",
+        "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Independent B8 dependency reused byte for byte"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/b8_reference.py",
+        "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/formal.py",
+        "sha256": "e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementer_r03/scratch/verify_handoff.py",
+        "sha256": "0cb65b5cba2d332956b1c6f1d7d7e9a5a88316457c41763096eeb5ca8ed444c1",
+        "available": true,
+        "role": "Undeclared E003 post-run checker. E004 adapts replay ideas and independently reads raw live JSONL.",
+        "manifest_authenticated": false,
+        "design_digest_matches": true,
+        "executed_by_e004": false
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementer_r03/scratch/audit_section.py",
+        "sha256": "35ba0f424f4eacb1fb379552f7661049452f1c161fdc2153696f242f8fd5afef",
+        "available": true,
+        "role": "Historical B8 assembly input",
+        "manifest_authenticated": false,
+        "design_digest_matches": null,
+        "executed_by_e004": false
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementer_r03/scratch/edit_main.py",
+        "sha256": "db8cf3e1feaafc15ad76b9a9cab9de608d8d94abe14be1db9ea6f11b80244cb5",
+        "available": true,
+        "role": "Historical production assembly script",
+        "manifest_authenticated": false,
+        "design_digest_matches": null,
+        "executed_by_e004": false
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementer_r03/scratch/refine_main.py",
+        "sha256": "480d69184b2728effae35b8993582940adb192d03e80a3a4f822e2aea5b7ea60",
+        "available": true,
+        "role": "Historical production revision script",
+        "manifest_authenticated": false,
+        "design_digest_matches": null,
+        "executed_by_e004": false
+      }
+    ],
+    "E003_compliance": "invalid",
+    "E004_scope": "Recomputation on the same archive following prior formal and live exposure",
+    "E003_manifest_items": [
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/formal.py",
+        "sha256": "e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Production replay reused with E004 orchestration adaptations"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/formal_metrics.json",
+        "sha256": "10a5454b0919a047ae688b10f5a7580f48789516ee9533b6f277887b58ae9fcc",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Full precision historical comparison only"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/formal_audit.json",
+        "sha256": "fe205067ecf912f33c5dab255771671bde2fcf27b1e1952a76d76ea8353e131c",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/frozen_fits.json",
+        "sha256": "d7850b42e9b529d39cbd486cf76541b4aa0c7f52aca19649de54b12e8855f9a3",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/replay_prompt_scores.csv",
+        "sha256": "b43a8d796ae65e4c9953030d879dd9e04fcf89623056516726ae5571d479ac8e",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/live_rollout_audit.csv",
+        "sha256": "97c74a847f21fa186d96b07af99f6a8f28a6123fa01f387f460204df01d51a31",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Keyed historical live comparison only"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/live_metrics.json",
+        "sha256": "f577208906c89b80e15a46f7b9ea87d65998bf88526f960eb92daaace61155dd",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical live aggregate comparison only"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/b8_reference.py",
+        "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Independent B8 dependency reused byte for byte"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/artifacts/b8_independent_audit.json",
+        "sha256": "85f25c48c72ad4232600083db4c8b463df5a3ecb5047e122c0aa61e4c79415c6",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/b8_reference.py",
+        "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      },
+      {
+        "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/formal.py",
+        "sha256": "e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4",
+        "available": true,
+        "manifest_authenticated": true,
+        "role": "Historical evidence"
+      }
+    ],
+    "E003_agent_log": {
+      "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/round_03/implementation/agent_output.log",
+      "sha256": "0c6fd364abfa89044231d0c1dc4cd77cae8ad96d7d352c0f55d56ab916300105",
+      "commands": [
+        {
+          "line": 22,
+          "event": "item.started",
+          "roles": [
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "f2df7761654d0255c5b2ede67cb3009f749e7d4115a64adedbffb83cfc1a2745"
+        },
+        {
+          "line": 23,
+          "event": "item.completed",
+          "roles": [
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "f2df7761654d0255c5b2ede67cb3009f749e7d4115a64adedbffb83cfc1a2745"
+        },
+        {
+          "line": 24,
+          "event": "item.started",
+          "roles": [
+            "inline syntax or output validation"
+          ],
+          "command_sha256": "6d8f412c2696c5096b0f7bd1a7737ca80a70ea0eaec2323cd7f55e98ad2aed59"
+        },
+        {
+          "line": 25,
+          "event": "item.completed",
+          "roles": [
+            "inline syntax or output validation"
+          ],
+          "command_sha256": "6d8f412c2696c5096b0f7bd1a7737ca80a70ea0eaec2323cd7f55e98ad2aed59"
+        },
+        {
+          "line": 29,
+          "event": "item.started",
+          "roles": [
+            "production source assembly"
+          ],
+          "command_sha256": "4197a4d92cfddc597cc80d4098e05a7ac5eeb5f9937d9356ef5ac8fd5ad418c6"
+        },
+        {
+          "line": 30,
+          "event": "item.completed",
+          "roles": [
+            "production source assembly"
+          ],
+          "command_sha256": "4197a4d92cfddc597cc80d4098e05a7ac5eeb5f9937d9356ef5ac8fd5ad418c6"
+        },
+        {
+          "line": 31,
+          "event": "item.started",
+          "roles": [
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "aafb78e04b766970d9f598f7e1c7063247dd22e273c7d2621adeeb9266217929"
+        },
+        {
+          "line": 32,
+          "event": "item.completed",
+          "roles": [
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "aafb78e04b766970d9f598f7e1c7063247dd22e273c7d2621adeeb9266217929"
+        },
+        {
+          "line": 33,
+          "event": "item.started",
+          "roles": [
+            "production replay invocation",
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "fe1f97708bf6841e0ace69039e5fe8133aa9d977f2159bb813d9b3b43dc853b0"
+        },
+        {
+          "line": 46,
+          "event": "item.started",
+          "roles": [
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "3fd205665c606fc8b53bf58004c62501cf1c551d68935fe3c946ed2bacee1ac8"
+        },
+        {
+          "line": 47,
+          "event": "item.completed",
+          "roles": [
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "3fd205665c606fc8b53bf58004c62501cf1c551d68935fe3c946ed2bacee1ac8"
+        },
+        {
+          "line": 49,
+          "event": "item.completed",
+          "roles": [
+            "production replay invocation",
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "fe1f97708bf6841e0ace69039e5fe8133aa9d977f2159bb813d9b3b43dc853b0"
+        },
+        {
+          "line": 50,
+          "event": "item.started",
+          "roles": [
+            "production source refinement",
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "7ff2e764e5f7a58b8e55d6044025188bf927cc30f4fd1a1dd107615011852b2c"
+        },
+        {
+          "line": 51,
+          "event": "item.completed",
+          "roles": [
+            "production source refinement",
+            "inline inspection, validation, assembly or attempt history"
+          ],
+          "command_sha256": "7ff2e764e5f7a58b8e55d6044025188bf927cc30f4fd1a1dd107615011852b2c"
+        },
+        {
+          "line": 52,
+          "event": "item.started",
+          "roles": [
+            "production replay invocation",
+            "production source refinement",
+            "inline inspection, validation, assembly or attempt history",
+            "inline syntax or output validation"
+          ],
+          "command_sha256": "6988e503984be8d5276491cfc01770ce51bcb69aa0806cd66cb28796691870ae"
+        },
+        {
+          "line": 60,
+          "event": "item.completed",
+          "roles": [
+            "production replay invocation",
+            "production source refinement",
+            "inline inspection, validation, assembly or attempt history",
+            "inline syntax or output validation"
+          ],
+          "command_sha256": "6988e503984be8d5276491cfc01770ce51bcb69aa0806cd66cb28796691870ae"
+        },
+        {
+          "line": 61,
+          "event": "item.started",
+          "roles": [
+            "historical checker or checker preparation"
+          ],
+          "command_sha256": "f8a98318960321eed0c015ccd7a2bd627718433d5a2fd8cd902a80f826691cdf"
+        },
+        {
+          "line": 62,
+          "event": "item.completed",
+          "roles": [
+            "historical checker or checker preparation"
+          ],
+          "command_sha256": "f8a98318960321eed0c015ccd7a2bd627718433d5a2fd8cd902a80f826691cdf"
+        }
+      ],
+      "checker_command_line": 61,
+      "checker_completed_line": 62
+    },
+    "staged_solver": {
+      "archive_runner": "data/archive/scripts/run_live_spec_gb300.py",
+      "archive_runner_sha256": "a4197200ade3056d2339f937afe3b8c8ad2e2fa13b45e21775d381a303e9c422",
+      "archive_source_range_inclusive": [
+        54,
+        71
+      ],
+      "function_sha256": "3181425f60ab4e09a8517a52747fc5ac202abf26658fdee8092de05b93a872b0",
+      "execution_source": "staged_waterfill.py",
+      "execution_source_sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1"
+    },
+    "directive": {
+      "path": "historical/speculative-quantile-waterfilling-v11-20261210/funnel/stage4_experiments/d01/s4_authored_r04/inputs/directive_r04.json",
+      "sha256": "f671c7ef4d6f8e8aaf6463ec5a3da75acc0450500f477a12fc4a425503f5e4f4",
+      "role": "E004 design provenance. The locked implementation prompt contains its protocol."
+    }
+  },
+  "execution_history": [
+    {
+      "id": 1,
+      "start_utc": "2026-12-10T22:43:50.724082+00:00",
+      "end_utc": "2026-12-10T22:45:28.482778+00:00",
+      "resource_use": {
+        "duration_s": 97.75896828399709,
+        "peak_rss_mib": 609.83203125,
+        "user_cpu_s": 94.571257,
+        "system_cpu_s": 3.081018,
+        "gpu_hours": 0
+      },
+      "status": "passed",
+      "phases": [
+        {
+          "phase": "verify_source_lock",
+          "start_utc": "2026-12-10T22:43:50.724721+00:00",
+          "start_resources": {
+            "duration_s": 0.0009230360010406002,
+            "peak_rss_mib": 20.515625,
+            "user_cpu_s": 0.033798999999999996,
+            "system_cpu_s": 0.015021999999999999,
+            "gpu_hours": 0
+          },
+          "status": "passed",
+          "end_utc": "2026-12-10T22:43:50.833995+00:00",
+          "end_resources": {
+            "duration_s": 0.11020738600200275,
+            "peak_rss_mib": 22.640625,
+            "user_cpu_s": 0.12648299999999998,
+            "system_cpu_s": 0.031619999999999995,
+            "gpu_hours": 0
+          }
+        },
+        {
+          "phase": "formal.main",
+          "start_utc": "2026-12-10T22:43:50.834065+00:00",
+          "start_resources": {
+            "duration_s": 0.11026076800044393,
+            "peak_rss_mib": 22.640625,
+            "user_cpu_s": 0.126528,
+            "system_cpu_s": 0.031632,
+            "gpu_hours": 0
+          },
+          "status": "passed",
+          "end_utc": "2026-12-10T22:45:24.699781+00:00",
+          "end_resources": {
+            "duration_s": 93.97601045999909,
+            "peak_rss_mib": 609.83203125,
+            "user_cpu_s": 90.820361,
+            "system_cpu_s": 3.049086,
+            "gpu_hours": 0
+          }
+        },
+        {
+          "phase": "verify_handoff.main",
+          "start_utc": "2026-12-10T22:45:24.699917+00:00",
+          "start_resources": {
+            "duration_s": 93.97611665199656,
+            "peak_rss_mib": 609.83203125,
+            "user_cpu_s": 90.820469,
+            "system_cpu_s": 3.04909,
+            "gpu_hours": 0
+          },
+          "status": "passed",
+          "end_utc": "2026-12-10T22:45:28.437869+00:00",
+          "end_resources": {
+            "duration_s": 97.71409597199818,
+            "peak_rss_mib": 609.83203125,
+            "user_cpu_s": 94.530407,
+            "system_cpu_s": 3.076989,
+            "gpu_hours": 0
+          }
+        },
+        {
+          "phase": "prepare_handoff",
+          "start_utc": "2026-12-10T22:45:28.437981+00:00",
+          "start_resources": {
+            "duration_s": 97.71417773800204,
+            "peak_rss_mib": 609.83203125,
+            "user_cpu_s": 94.530492,
+            "system_cpu_s": 3.076992,
+            "gpu_hours": 0
+          },
+          "status": "passed",
+          "end_utc": "2026-12-10T22:45:28.482608+00:00",
+          "end_resources": {
+            "duration_s": 97.75882629399712,
+            "peak_rss_mib": 609.83203125,
+            "user_cpu_s": 94.571116,
+            "system_cpu_s": 3.081013,
+            "gpu_hours": 0
+          }
+        }
+      ],
+      "source_manifest_sha256": "80fb6682d749b56c7313bc4f10a1dfff2e8b702f13401229ab4b4c1eafd3cd8d",
+      "source_pre": [
+        {
+          "path": "run_e004.py",
+          "artifact": "artifacts/run_e004.py",
+          "bytes": 22610,
+          "sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+          "origin": "New E004 source",
+          "role": "Entry, source and history verification, independent phases, publication",
+          "root_sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+          "mirror_sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+          "passed": true
+        },
+        {
+          "path": "formal.py",
+          "artifact": "artifacts/formal.py",
+          "bytes": 104505,
+          "sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+          "origin": "../../round_03/implementation/artifacts/formal.py, e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4",
+          "role": "Production replay and live archive implementation, adapted for locked phases and staged solver dependency",
+          "root_sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+          "mirror_sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+          "passed": true
+        },
+        {
+          "path": "b8_reference.py",
+          "artifact": "artifacts/b8_reference.py",
+          "bytes": 8625,
+          "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+          "origin": "../../round_03/implementation/artifacts/b8_reference.py, byte-identical",
+          "role": "Independent B8 scalar fit and score audit dependency",
+          "root_sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+          "mirror_sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+          "passed": true
+        },
+        {
+          "path": "staged_waterfill.py",
+          "artifact": "artifacts/staged_waterfill.py",
+          "bytes": 666,
+          "sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+          "origin": "Authenticated run_live_spec_gb300.py lines 54\u201371, exact function body",
+          "role": "NumPy-only production diagnostic dependency",
+          "root_sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+          "mirror_sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+          "passed": true
+        },
+        {
+          "path": "verify_handoff.py",
+          "artifact": "artifacts/verify_handoff.py",
+          "bytes": 28630,
+          "sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+          "origin": "New E004 verifier informed by authenticated E003 checker. Reads raw live records and compares historical and fresh outputs.",
+          "role": "Independent replay and raw live reconciliation with no production helper import",
+          "root_sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+          "mirror_sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+          "passed": true
+        }
+      ],
+      "source_post": [
+        {
+          "path": "run_e004.py",
+          "artifact": "artifacts/run_e004.py",
+          "bytes": 22610,
+          "sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+          "origin": "New E004 source",
+          "role": "Entry, source and history verification, independent phases, publication",
+          "root_sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+          "mirror_sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+          "passed": true
+        },
+        {
+          "path": "formal.py",
+          "artifact": "artifacts/formal.py",
+          "bytes": 104505,
+          "sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+          "origin": "../../round_03/implementation/artifacts/formal.py, e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4",
+          "role": "Production replay and live archive implementation, adapted for locked phases and staged solver dependency",
+          "root_sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+          "mirror_sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+          "passed": true
+        },
+        {
+          "path": "b8_reference.py",
+          "artifact": "artifacts/b8_reference.py",
+          "bytes": 8625,
+          "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+          "origin": "../../round_03/implementation/artifacts/b8_reference.py, byte-identical",
+          "role": "Independent B8 scalar fit and score audit dependency",
+          "root_sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+          "mirror_sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+          "passed": true
+        },
+        {
+          "path": "staged_waterfill.py",
+          "artifact": "artifacts/staged_waterfill.py",
+          "bytes": 666,
+          "sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+          "origin": "Authenticated run_live_spec_gb300.py lines 54\u201371, exact function body",
+          "role": "NumPy-only production diagnostic dependency",
+          "root_sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+          "mirror_sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+          "passed": true
+        },
+        {
+          "path": "verify_handoff.py",
+          "artifact": "artifacts/verify_handoff.py",
+          "bytes": 28630,
+          "sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+          "origin": "New E004 verifier informed by authenticated E003 checker. Reads raw live records and compares historical and fresh outputs.",
+          "role": "Independent replay and raw live reconciliation with no production helper import",
+          "root_sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+          "mirror_sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+          "passed": true
+        }
+      ],
+      "actual_local_loads": [
+        {
+          "module": "__main__",
+          "path": "run_e004.py",
+          "sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665"
+        },
+        {
+          "module": "b8_reference",
+          "path": "b8_reference.py",
+          "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e"
+        },
+        {
+          "module": "staged_waterfill",
+          "path": "staged_waterfill.py",
+          "sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1"
+        },
+        {
+          "module": "formal",
+          "path": "formal.py",
+          "sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee"
+        },
+        {
+          "module": "verify_handoff",
+          "path": "verify_handoff.py",
+          "sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2"
+        }
+      ],
+      "failure": null
+    }
+  ],
+  "cumulative_resource_use_s": 97.75896828399709,
+  "closed_execution_log": {
+    "path": "artifacts/execution.log",
+    "sha256": "7878a76228b4f61dd1f6b89714e4cc7526648964d3b267560d1f61d88a7ee0a1",
+    "bytes": 10481
+  },
+  "matched_required_artifacts": [
+    {
+      "artifact": "artifacts/formal.py",
+      "sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+      "bytes": 104505
+    },
+    {
+      "artifact": "artifacts/frozen_fits.json",
+      "sha256": "d7850b42e9b529d39cbd486cf76541b4aa0c7f52aca19649de54b12e8855f9a3",
+      "bytes": 24417212
+    },
+    {
+      "artifact": "artifacts/replay_prompt_scores.csv",
+      "sha256": "b43a8d796ae65e4c9953030d879dd9e04fcf89623056516726ae5571d479ac8e",
+      "bytes": 26542065
+    },
+    {
+      "artifact": "artifacts/live_rollout_audit.csv",
+      "sha256": "97c74a847f21fa186d96b07af99f6a8f28a6123fa01f387f460204df01d51a31",
+      "bytes": 607198
+    },
+    {
+      "artifact": "artifacts/live_metrics.json",
+      "sha256": "b4a3012d03508b5a63be7545ee99c7c93564c133f23c6f143c9cb65728b2ff1e",
+      "bytes": 4979696
+    },
+    {
+      "artifact": "artifacts/b8_reference.py",
+      "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+      "bytes": 8625
+    },
+    {
+      "artifact": "artifacts/b8_independent_audit.json",
+      "sha256": "d2734609dc5976667089b50dc13d21240aa366d69b98cc698b6ed4021a96875d",
+      "bytes": 438911
+    },
+    {
+      "artifact": "artifacts/run_e004.py",
+      "sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+      "bytes": 22610
+    },
+    {
+      "artifact": "artifacts/verify_handoff.py",
+      "sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2",
+      "bytes": 28630
+    },
+    {
+      "artifact": "artifacts/staged_waterfill.py",
+      "sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+      "bytes": 666
+    },
+    {
+      "artifact": "artifacts/source_manifest.json",
+      "sha256": "80fb6682d749b56c7313bc4f10a1dfff2e8b702f13401229ab4b4c1eafd3cd8d",
+      "bytes": 3133
+    },
+    {
+      "artifact": "artifacts/reconciliation_plan.json",
+      "sha256": "e4964770c8a23278b3aefcad1773e0f2fdc62bc783145c839cdd1a0edf065726",
+      "bytes": 2263
+    },
+    {
+      "artifact": "artifacts/replay_reconciliation.json",
+      "sha256": "a0192aa61b2cc1a3630305b45b66bad6fc26f7dd9a9bbc6973bb7ba95829d084",
+      "bytes": 12621
+    },
+    {
+      "artifact": "artifacts/live_reconciliation.json",
+      "sha256": "53e62d8982a927572f78297c69495b8a5ebb1fd4e1559b5e4b4180e15285dd2e",
+      "bytes": 583983
+    }
+  ],
+  "declared_handoff_artifacts": [
+    "artifacts/b8_independent_audit.json",
+    "artifacts/b8_reference.py",
+    "artifacts/execution.log",
+    "artifacts/formal.py",
+    "artifacts/formal_audit.json",
+    "artifacts/formal_metrics.json",
+    "artifacts/frozen_fits.json",
+    "artifacts/live_metrics.json",
+    "artifacts/live_reconciliation.json",
+    "artifacts/live_rollout_audit.csv",
+    "artifacts/reconciliation_plan.json",
+    "artifacts/replay_prompt_scores.csv",
+    "artifacts/replay_reconciliation.json",
+    "artifacts/run_e004.py",
+    "artifacts/source_manifest.json",
+    "artifacts/source_reconciliation.json",
+    "artifacts/staged_waterfill.py",
+    "artifacts/verify_handoff.py"
+  ],
+  "missing_required_artifacts": [],
+  "unexpected_artifacts": [],
+  "deviations": []
+}

@@ -1,0 +1,40 @@
+{
+  "files": {
+    "fresh_prompts.json": {
+      "bytes": 65934,
+      "sha256": "0273962d576cb0597fb89af694559206d7b8285c9690a563f2e7dbecebc089ce"
+    },
+    "fresh_datasets_meta.json": {
+      "bytes": 676,
+      "sha256": "734faa89146a0a714b943184b775761c7375d723daaf6b634f12eb492e7ce13e"
+    },
+    "fresh_qwen3_meta.json": {
+      "bytes": 4683,
+      "sha256": "d6be187700988692b35bcb83a2a30a11040c7bd568c0b918a102e3538fd5b7b1"
+    },
+    "fresh_olmo2_meta.json": {
+      "bytes": 4734,
+      "sha256": "ce451423dbfc535ec9010e560ae9037b88ed41ede87e8e18319723ea52c52bd6"
+    },
+    "fresh_qwen3_f64.npz": {
+      "bytes": 20234060,
+      "sha256": "8dffc8e17545117ea1690dc9b765bdab7329d01a51b110dab80a25fa4f07787e"
+    },
+    "fresh_olmo2_f64.npz": {
+      "bytes": 20210348,
+      "sha256": "1af085c335608d451f0340d02e651419b6451cd2c7b61b2fa294c370c6cc97bd"
+    },
+    "fresh_frozen_fits.json": {
+      "bytes": 84792,
+      "sha256": "0903b4a385ddc16eea230d6c13d47813ecc77aca1db07e2981212e9217722aa9"
+    },
+    "fresh_prompt_scores.csv": {
+      "bytes": 86399,
+      "sha256": "98f62fedff9482e962b8572a67c4e0de41467872015e0cf0ca2c4f9e502e6593"
+    },
+    "fresh_replication_results.json": {
+      "bytes": 15365,
+      "sha256": "89c8b690b7eb8d86076897ae79f6a01925fed9bf1ad674c0602aa0722eb1c82e"
+    }
+  }
+}

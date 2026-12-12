@@ -1,0 +1,1282 @@
+[
+  {
+    "prompt_id": "gsm8k_443",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 443,
+    "hash": "0001f4292618de99",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_1021",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 1021,
+    "hash": "00336ffc8a9a037f",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_568",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 568,
+    "hash": "0055c622fb6d2147",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_806",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 806,
+    "hash": "00586e737f262dbb",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_530",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 530,
+    "hash": "01146f3053decfc3",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_775",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 775,
+    "hash": "013b8d3b306ed394",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_489",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 489,
+    "hash": "015d13c3041896d8",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_785",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 785,
+    "hash": "016d6dc62be30876",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_1167",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 1167,
+    "hash": "019b070d3ce67f46",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_987",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 987,
+    "hash": "01c46b942b640d8b",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "gsm8k_560",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 560,
+    "hash": "01d2f4e6089c2be4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_203",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 203,
+    "hash": "01d4439d7cbb075b",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_744",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 744,
+    "hash": "0293b720f1554d85",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_835",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 835,
+    "hash": "02ada64522da38cb",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_131",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 131,
+    "hash": "02cc2768685b381d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_600",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 600,
+    "hash": "02d1fa7ce7b460ab",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_819",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 819,
+    "hash": "02db728823eee27d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_229",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 229,
+    "hash": "02f81cd86df304fd",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_1155",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 1155,
+    "hash": "03263eec3229cca4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_133",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 133,
+    "hash": "039978c73dd5d766",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_372",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 372,
+    "hash": "03c77836c7aa4e18",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_315",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 315,
+    "hash": "03c79b0934b356e7",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_951",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 951,
+    "hash": "03cd5cf6e379c477",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_862",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 862,
+    "hash": "03eedbbec629bc2c",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_441",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 441,
+    "hash": "044f7675cdf88cbb",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_202",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 202,
+    "hash": "04626ec5b6a2ce2e",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_111",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 111,
+    "hash": "04843397ed127e4c",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_1006",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 1006,
+    "hash": "04a7dfc1d4ecf1c6",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_611",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 611,
+    "hash": "04ba42fe821d634d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_136",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 136,
+    "hash": "04bcdb855acc87b8",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_911",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 911,
+    "hash": "04c2a6bb47f5ff78",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_1194",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 1194,
+    "hash": "051e33e233793828",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_731",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 731,
+    "hash": "0541c848ee620f25",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_89",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 89,
+    "hash": "0562c47e689fa99f",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_597",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 597,
+    "hash": "057581ef70cabc9a",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_407",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 407,
+    "hash": "0588dbe3dbccbc4d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_1159",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 1159,
+    "hash": "05c7f7ee9e88373d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_782",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 782,
+    "hash": "05dc5d0f8f317d2a",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_679",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 679,
+    "hash": "0641b3e7a8e9e538",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "gsm8k_382",
+    "domain": "math",
+    "source_dataset": "openai/gsm8k:main:test",
+    "source_index": 382,
+    "hash": "0648b4e948263ca4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_360",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 360,
+    "hash": "005f3e5c2c0a765d",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_762",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 762,
+    "hash": "0067857c3cea36d2",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_356",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 356,
+    "hash": "00d601e95d35c25a",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_350",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 350,
+    "hash": "00ee5cb4b18b75ac",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_496",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 496,
+    "hash": "01023cda5a9085d2",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_479",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 479,
+    "hash": "0197b6aa627a0421",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_627",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 627,
+    "hash": "024525ae982e9421",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_526",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 526,
+    "hash": "0256911ebd6b7e44",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_1111",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1111,
+    "hash": "029e48fbc0368584",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_337",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 337,
+    "hash": "02b23bed47456de1",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "arc_1152",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1152,
+    "hash": "02edac83da345584",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_328",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 328,
+    "hash": "0328d8b3fde76b77",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_299",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 299,
+    "hash": "0363a117d266210a",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_544",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 544,
+    "hash": "03b0372f1f8a19de",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_371",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 371,
+    "hash": "03bf313abd78d9d7",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_805",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 805,
+    "hash": "03c97594fa47c65b",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_498",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 498,
+    "hash": "03f19d3ad5046e48",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1009",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1009,
+    "hash": "045e1ae310aeeb63",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_964",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 964,
+    "hash": "048554e3a489af29",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1130",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1130,
+    "hash": "04863d2c07b4b92e",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_654",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 654,
+    "hash": "04a0c27e4c35b86d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_550",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 550,
+    "hash": "04b0ddd12dfebe3b",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_877",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 877,
+    "hash": "04c104299ec503c5",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_380",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 380,
+    "hash": "04ddcf4cbea1aab9",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_978",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 978,
+    "hash": "04ee19b55cf29314",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1019",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1019,
+    "hash": "0540b01c88612053",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1095",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1095,
+    "hash": "0549b1c2f5287ab3",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_893",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 893,
+    "hash": "057b689af912fb10",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_924",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 924,
+    "hash": "05cc9166deb03056",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_610",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 610,
+    "hash": "06845b47695edc28",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_483",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 483,
+    "hash": "06c87fee05433ea8",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1103",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1103,
+    "hash": "070540659263d158",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_338",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 338,
+    "hash": "070b11792c431788",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1134",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1134,
+    "hash": "073ce587676f1722",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_715",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 715,
+    "hash": "07762561757e6700",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_699",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 699,
+    "hash": "078e57bd98d91e08",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_472",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 472,
+    "hash": "07c83d3ea00459fc",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_77",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 77,
+    "hash": "082a187bb8623f17",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_303",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 303,
+    "hash": "08408b11398f2fd4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "arc_1144",
+    "domain": "science_qa",
+    "source_dataset": "allenai/ai2_arc:ARC-Challenge:test",
+    "source_index": 1144,
+    "hash": "0867df0e7682ecc3",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_76",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 76,
+    "hash": "00e2981b32f9e154",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_231",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 231,
+    "hash": "01d0e8b07687b0b0",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_32",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 32,
+    "hash": "01fea0175af48a1f",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_81",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 81,
+    "hash": "03c3c48aad8ffdbe",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_9",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 9,
+    "hash": "04415119ea11ae10",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_177",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 177,
+    "hash": "04733d7e48c8ce23",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_167",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 167,
+    "hash": "08f2529f1ad51c1e",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_104",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 104,
+    "hash": "095db293b5f36411",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_249",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 249,
+    "hash": "0a2fd87a4e2d3071",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_115",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 115,
+    "hash": "0b5a5735a53e086b",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "mbpp_138",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 138,
+    "hash": "0b9d29d6f26393ec",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_28",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 28,
+    "hash": "0c2effa82506e8f9",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_141",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 141,
+    "hash": "0cf107b6478bf982",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_204",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 204,
+    "hash": "0d20fe31e902968e",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_161",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 161,
+    "hash": "0e01b8442b9df254",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_22",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 22,
+    "hash": "0e0240599b4a38b3",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_210",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 210,
+    "hash": "0f1a1a3ed4147c70",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_206",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 206,
+    "hash": "0f88ff12a37cbc54",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_256",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 256,
+    "hash": "1016f23008355d9a",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_53",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 53,
+    "hash": "101a9d4ff7f3bda8",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_36",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 36,
+    "hash": "140d76fa65da17d9",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_42",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 42,
+    "hash": "166dc5dd26042a81",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_156",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 156,
+    "hash": "1716f5514638ba80",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_144",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 144,
+    "hash": "1717b7cb4802f2e3",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_69",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 69,
+    "hash": "172a8adb58de9fe6",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_25",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 25,
+    "hash": "18441eff4b3f72e0",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_255",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 255,
+    "hash": "18bcd1afde179a6b",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_20",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 20,
+    "hash": "1ab5b773ec91deba",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_146",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 146,
+    "hash": "1ae18d0d96edf212",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_45",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 45,
+    "hash": "1b622544a448acbd",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_60",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 60,
+    "hash": "1d1150c1eff2a305",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_67",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 67,
+    "hash": "1e8f2abf7da31e86",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_44",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 44,
+    "hash": "202ebc0002ea919b",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_180",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 180,
+    "hash": "236e26ee98a206d9",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_77",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 77,
+    "hash": "27b94fb47a34d442",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_133",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 133,
+    "hash": "281d13aaf275d391",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_155",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 155,
+    "hash": "2840cbceb10334c0",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_15",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 15,
+    "hash": "2902ebaf40f725c7",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_253",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 253,
+    "hash": "2a9c3e215147a6e4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "mbpp_49",
+    "domain": "code",
+    "source_dataset": "google-research-datasets/mbpp:sanitized:test",
+    "source_index": 49,
+    "hash": "2abebadb1a0ba47d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_10536",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 10536,
+    "hash": "000c956f3c0edee2",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_2890",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 2890,
+    "hash": "00282c067b7d85d1",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_10343",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 10343,
+    "hash": "002bbb5002b38d6c",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_8158",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 8158,
+    "hash": "004a8e603cdf6881",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_4775",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 4775,
+    "hash": "0075fca1fdbf86ef",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_953",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 953,
+    "hash": "007a1cc614e2dc9e",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_6994",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 6994,
+    "hash": "008191a799f031dc",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_5952",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 5952,
+    "hash": "008e9c6119d25b66",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_3442",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 3442,
+    "hash": "0091c07457e1725b",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_7022",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 7022,
+    "hash": "0095536aaaaf5451",
+    "split": "pilot"
+  },
+  {
+    "prompt_id": "dolly_14198",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 14198,
+    "hash": "00958d4d6a0fa5d1",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_12304",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 12304,
+    "hash": "00a0ac3234f83ec2",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_2396",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 2396,
+    "hash": "00a3ae34100950b4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_13797",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 13797,
+    "hash": "00a83c66f307522d",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_12877",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 12877,
+    "hash": "00aa27e33c4e72bf",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_11829",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 11829,
+    "hash": "00b8e9a48fd32c19",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_12573",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 12573,
+    "hash": "00d99e328a163fef",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_5099",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 5099,
+    "hash": "00e28820598428bd",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_5611",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 5611,
+    "hash": "00e8daeecce8f424",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_12116",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 12116,
+    "hash": "00ea60c9f8fea147",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_2356",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 2356,
+    "hash": "00fbacb1425e001c",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_3667",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 3667,
+    "hash": "011419a01f97b204",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_3163",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 3163,
+    "hash": "011ad3cb5b2a6bad",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_443",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 443,
+    "hash": "011bb20056bcc351",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_10884",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 10884,
+    "hash": "0149e47457bb2d95",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_5979",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 5979,
+    "hash": "0160d2fe8e5a36a4",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_2082",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 2082,
+    "hash": "017e3e18f236eb23",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_12335",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 12335,
+    "hash": "0180584846b3a1e5",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_11988",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 11988,
+    "hash": "01839bddab5bce83",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_5021",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 5021,
+    "hash": "01841d3ce317d15a",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_8413",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 8413,
+    "hash": "0186bbc9867d437a",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_3235",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 3235,
+    "hash": "019c3a87877376e9",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_421",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 421,
+    "hash": "019d37b3d2a4416e",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_2820",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 2820,
+    "hash": "01a2650d8f418e66",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_2874",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 2874,
+    "hash": "01a8f03e6279b2eb",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_1442",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 1442,
+    "hash": "01b863b663a39ce2",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_225",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 225,
+    "hash": "01b999b754623098",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_3937",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 3937,
+    "hash": "01bba8b872293756",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_820",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 820,
+    "hash": "01bc574ca8869cca",
+    "split": "formal"
+  },
+  {
+    "prompt_id": "dolly_5008",
+    "domain": "open_ended",
+    "source_dataset": "databricks/databricks-dolly-15k:train",
+    "source_index": 5008,
+    "hash": "01c10785b6865ee3",
+    "split": "formal"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "experiment_id": "E004",
+  "direction_id": "d01",
+  "round": 4,
+  "spec_sha256": "3076b61ddf346531c5046ee89bc3ec8e1a6dcda91a811b49570e8b7804843922",
+  "reconciliation_plan_sha256": "e4964770c8a23278b3aefcad1773e0f2fdc62bc783145c839cdd1a0edf065726",
+  "archived_runner_sha256": "a4197200ade3056d2339f937afe3b8c8ad2e2fa13b45e21775d381a303e9c422",
+  "archived_collector_sha256": "837b0c40bbbf7a19b231fbd28f914d7246529f459c57f726f7ec9a4847dd79d1",
+  "historical_e003": {
+    "spec_sha256": "32c812e9a57bc116c5a2b21b7d359d62f212a67dc15fc14da1a9322568cdf82b",
+    "manifest_sha256": "e923aacdb97adcbb890101d9f370ffaa6f47530307a462fe22c18852d926c9f8",
+    "checker_sha256": "0cb65b5cba2d332956b1c6f1d7d7e9a5a88316457c41763096eeb5ca8ed444c1",
+    "checker_available": true,
+    "checker_role": "Historical provenance and design input. The E004 verifier is the only post-production verification source executed."
+  },
+  "staged_solver": {"source_range_inclusive": [54, 71], "function_sha256": "3181425f60ab4e09a8517a52747fc5ac202abf26658fdee8092de05b93a872b0"},
+  "attempts": [
+    {
+      "id": 1,
+      "entry_command": "python3 -B run_e004.py",
+      "ordered_phases": ["verify_source_lock", "formal.main", "verify_handoff.main", "prepare_handoff"],
+      "ordered_local_loads": ["run_e004.py", "b8_reference.py", "staged_waterfill.py", "formal.py", "verify_handoff.py"],
+      "sources": [
+        {"path": "run_e004.py", "artifact": "artifacts/run_e004.py", "bytes": 22610, "sha256": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665", "origin": "New E004 source", "role": "Entry, source and history verification, independent phases, publication"},
+        {"path": "formal.py", "artifact": "artifacts/formal.py", "bytes": 104505, "sha256": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee", "origin": "../../round_03/implementation/artifacts/formal.py, e0e85ffef85c171d20314469801855984f64bd59b81a99fc1a5585abdfd3fcf4", "role": "Production replay and live archive implementation, adapted for locked phases and staged solver dependency"},
+        {"path": "b8_reference.py", "artifact": "artifacts/b8_reference.py", "bytes": 8625, "sha256": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e", "origin": "../../round_03/implementation/artifacts/b8_reference.py, byte-identical", "role": "Independent B8 scalar fit and score audit dependency"},
+        {"path": "staged_waterfill.py", "artifact": "artifacts/staged_waterfill.py", "bytes": 666, "sha256": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1", "origin": "Authenticated run_live_spec_gb300.py lines 54–71, exact function body", "role": "NumPy-only production diagnostic dependency"},
+        {"path": "verify_handoff.py", "artifact": "artifacts/verify_handoff.py", "bytes": 28630, "sha256": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2", "origin": "New E004 verifier informed by authenticated E003 checker. Reads raw live records and compares historical and fresh outputs.", "role": "Independent replay and raw live reconciliation with no production helper import"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "pair_key": "olmo2",
+  "gamma": 5,
+  "max_new_tokens": 96,
+  "top_k": 64,
+  "n_live_prompts": 24,
+  "seeds": [
+    101,
+    202
+  ],
+  "methods": [
+    "matched",
+    "kl_temp",
+    "tv_temp",
+    "eqwf",
+    "cqwf",
+    "online_cqwf"
+  ],
+  "regimes": [
+    {
+      "name": "T0.5_p1.0",
+      "temp": 0.5,
+      "top_p": 1.0
+    },
+    {
+      "name": "T1.0_p1.0",
+      "temp": 1.0,
+      "top_p": 1.0
+    },
+    {
+      "name": "T1.0_p0.9",
+      "temp": 1.0,
+      "top_p": 0.9
+    }
+  ],
+  "fitted_pilot_params": {
+    "T0.5_p1.0": {
+      "kl_tau": 1.0,
+      "tv_tau": 0.45
+    },
+    "T1.0_p1.0": {
+      "kl_tau": 1.2,
+      "tv_tau": 0.8
+    },
+    "T1.0_p0.9": {
+      "kl_tau": 1.1,
+      "tv_tau": 0.7
+    }
+  },
+  "target_only_tok_per_s_mean": 17.66,
+  "target_only_tok_per_s_samples": [
+    8.41,
+    20.18,
+    16.18,
+    19.53,
+    19.64,
+    20.95,
+    18.7,
+    17.69
+  ],
+  "gpu_name": "NVIDIA GB300",
+  "elapsed_s": 3275.54,
+  "jsonl_sha256": "23099ec2244b91e29dc180da943ffbb1471353de0c4be62878b8bb2ee6291088"
+}

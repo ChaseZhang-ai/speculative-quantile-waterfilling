@@ -1,0 +1,222 @@
+{
+  "checkpoint_scope": "Exact revision strings as recorded by the corpus collector. The live runner resolves model IDs without independently recording revisions.",
+  "archive_location": "research/.work/datasets/speculative-quantile-waterfilling (private, relative to repository root)",
+  "checkpoints": {
+    "qwen25": {
+      "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "draft_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "target_model": "Qwen/Qwen2.5-14B-Instruct",
+      "target_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "torch_version": "2.9.1+cu130",
+      "gpu_name": "NVIDIA GB300",
+      "trajectory_sampling": {
+        "temperature": 0.8,
+        "top_p": 1.0,
+        "seed_base": 20261210
+      }
+    },
+    "qwen3": {
+      "draft_model": "Qwen/Qwen3-0.6B",
+      "draft_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "target_model": "Qwen/Qwen3-8B",
+      "target_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "torch_version": "2.9.1+cu130",
+      "gpu_name": "NVIDIA GB300",
+      "trajectory_sampling": {
+        "temperature": 0.8,
+        "top_p": 1.0,
+        "seed_base": 20261210
+      }
+    },
+    "r1_qwen": {
+      "draft_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "draft_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "target_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "target_revision": "1df8507178afcc1bef68cd8c393f61a886323761",
+      "torch_version": "2.9.1+cu130",
+      "gpu_name": "NVIDIA GB300",
+      "trajectory_sampling": {
+        "temperature": 0.8,
+        "top_p": 1.0,
+        "seed_base": 20261210
+      }
+    },
+    "olmo2": {
+      "draft_model": "allenai/OLMo-2-0425-1B-Instruct",
+      "draft_revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+      "target_model": "allenai/OLMo-2-1124-7B-Instruct",
+      "target_revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+      "torch_version": "2.9.1+cu130",
+      "gpu_name": "NVIDIA GB300",
+      "trajectory_sampling": {
+        "temperature": 0.8,
+        "top_p": 1.0,
+        "seed_base": 20261210
+      }
+    }
+  },
+  "e004_runtime": {
+    "Python": "3.14.4",
+    "NumPy": "2.5.3"
+  },
+  "historical_collection_runtime_scope": "PyTorch and GPU recorded in corpus metadata. Exact Transformers, tokenizer package, dataset snapshot, and system driver versions were not pinned in the evidence.",
+  "archive_sha256": {
+    "qwen25_corpus.npz": "404dca5b9b1ae6d158b901776b6f7d5ff4bc4120a1c4b91a78887f9f4cee4616",
+    "qwen25_live_spec.jsonl": "9b55dd8f2fc4bc1ef27e11aca7403036a8669fe78f9e87d3c1341b7005339e12",
+    "qwen3_corpus.npz": "d2c271d5cd0a0a65c143540ba9a966ea6d6abee6202659d51b80a65394f5ad5c",
+    "qwen3_live_spec.jsonl": "f4bdab92ef529ddfc3b6ddd0bc1f509e4977703fd62e5b22e050df7e34424eeb",
+    "r1_qwen_corpus.npz": "8d0b9af648ef42a78ae64037c38a8cd295b0a05800a711d7898aff042383f48d",
+    "r1_qwen_live_spec.jsonl": "e942a2c4ef3255b186808b2bf138f211184c1bbd8086bb0ea52244813afc26a4",
+    "olmo2_corpus.npz": "279d4e70aacf78c28c7d53e1af307e67decf424276f866e98ff713d903418aa3",
+    "olmo2_live_spec.jsonl": "23099ec2244b91e29dc180da943ffbb1471353de0c4be62878b8bb2ee6291088",
+    "prompts_160.json": "5fd0747f0cf3c9e4650d16722d994fa12d7aba9e4929d745eaf2ba7e8e81c6bb",
+    "qwen25_meta.json": "62a41b0060ea4e33cd0b29805eda85d551087c3a91a99146ff0243647e7384bf",
+    "qwen25_live_meta.json": "1a026d625b3090b8afa464331259048fa0c4556af026814b96fbf6187fe85a9f",
+    "qwen3_meta.json": "11031cac0e65d50795edf82ef32031e03a852c4982b6ad424b76030230e53da9",
+    "qwen3_live_meta.json": "f0367ffca75553a78ee97cf0115a706fb9618c4b09d6e7ac09a0d571ca305caf",
+    "r1_qwen_meta.json": "441c144fb8b96b1e07b4b9fca6df86182eec2baedf688feade7bf8f3ea6a9caf",
+    "r1_qwen_live_meta.json": "e4354e6ede2bbed7336e8a6200afa9140fc10a103ebe7b71ce2b2449045f7a12",
+    "olmo2_meta.json": "7025b9d4f0831115662251136e740f10a2868f2fd5fb91dd4d74a265943ce706",
+    "olmo2_live_meta.json": "f4b40f2cd12a8106fc30e394a18b2d824e8832e5875eb28090584f49399d6715",
+    "scripts/collect_spec_corpus.py": "837b0c40bbbf7a19b231fbd28f914d7246529f459c57f726f7ec9a4847dd79d1",
+    "scripts/run_live_spec_gb300.py": "a4197200ade3056d2339f937afe3b8c8ad2e2fa13b45e21775d381a303e9c422",
+    "scripts/run_all_4gpu.sh": "71c407b009f3b13c5c4c17dda81bbabd4f08d8bd51e2deb0625aae5b277176d4"
+  },
+  "staged_e004_artifact_sha256": {
+    "replay_prompt_scores.csv": "b43a8d796ae65e4c9953030d879dd9e04fcf89623056516726ae5571d479ac8e",
+    "live_rollout_audit.csv": "97c74a847f21fa186d96b07af99f6a8f28a6123fa01f387f460204df01d51a31",
+    "frozen_fits.json": "d7850b42e9b529d39cbd486cf76541b4aa0c7f52aca19649de54b12e8855f9a3",
+    "source_manifest.json": "80fb6682d749b56c7313bc4f10a1dfff2e8b702f13401229ab4b4c1eafd3cd8d",
+    "reconciliation_plan.json": "e4964770c8a23278b3aefcad1773e0f2fdc62bc783145c839cdd1a0edf065726"
+  },
+  "staged_e004_spec_sha256": "3076b61ddf346531c5046ee89bc3ec8e1a6dcda91a811b49570e8b7804843922",
+  "staged_e001_prompt_scores_sha256": "eb143fd8ef415caf107a8c385dce6baf100b55da0372dedc63e2d7545c2d9ba7",
+  "evidence_by_experiment": {
+    "E001": {
+      "staged_round_path": "inputs/experiment_evidence/round_01",
+      "verifier_verdict": "supports",
+      "protocol_compliance": "compliant",
+      "verifier_result_sha256": "61baa72fffe7185d62ec7f35d509a194cb4dd2be150ccf69e89eb93f7b61448b",
+      "experiment_spec_sha256": "65d48072458f7952f3bb012b887466fa3e2bf74176e51a186e86a45fcac74a68",
+      "verified_artifacts_sha256": {
+        "artifacts/pilot.py": "9e1f9531c2a12cade8e9bedb68863fe113a657c5b6012cdb9d2b7497bbff6817",
+        "artifacts/pilot_audit.json": "7aaa72846b78e58d535e5d8d2803cf095c20394b96bd967f1a990e29de0280dc",
+        "artifacts/pilot_fits.json": "c4ccec3f7646d322aa8cd137aca423ccaa0e364f7821d71b405499c7077be3a3",
+        "artifacts/pilot_metrics.json": "effa3fa572451d973573bf2852786047931718edbeec3f8f33cab9739b567ee4",
+        "artifacts/pilot_prompt_scores.csv": "eb143fd8ef415caf107a8c385dce6baf100b55da0372dedc63e2d7545c2d9ba7"
+      }
+    },
+    "E002": {
+      "staged_round_path": "inputs/experiment_evidence/round_02",
+      "verifier_verdict": "inconclusive",
+      "protocol_compliance": "invalid",
+      "verifier_result_sha256": "fb814c82a4215fd0e6ac175edc795e6723af2b40a0165609d69c7cd942ef8523",
+      "experiment_spec_sha256": "5f022ff3ed9181859ee4f7a4c454ae93f0916f85db40b156be017cebc0e0b242"
+    },
+    "E003": {
+      "staged_round_path": "inputs/experiment_evidence/round_03",
+      "verifier_verdict": "inconclusive",
+      "protocol_compliance": "invalid",
+      "verifier_result_sha256": "65c7519e908319dd5004f29aaba5233a549d712d2a2c8d789489a6428dba9066",
+      "experiment_spec_sha256": "32c812e9a57bc116c5a2b21b7d359d62f212a67dc15fc14da1a9322568cdf82b"
+    },
+    "E004": {
+      "staged_round_path": "inputs/experiment_evidence/round_04",
+      "verifier_verdict": "supports",
+      "protocol_compliance": "compliant",
+      "verifier_result_sha256": "8ed6715b70993e6dd10631a54e93806f01d278d696b64594df9f8c21a0a01257",
+      "experiment_spec_sha256": "3076b61ddf346531c5046ee89bc3ec8e1a6dcda91a811b49570e8b7804843922",
+      "verified_artifacts_sha256": {
+        "artifacts/b8_independent_audit.json": "d2734609dc5976667089b50dc13d21240aa366d69b98cc698b6ed4021a96875d",
+        "artifacts/b8_reference.py": "016515b1ee74c1bfcacd36c5237aaa9f70a3b369266f0a6a5954190d6e373c4e",
+        "artifacts/execution.log": "7878a76228b4f61dd1f6b89714e4cc7526648964d3b267560d1f61d88a7ee0a1",
+        "artifacts/formal.py": "5058c87b082ef0e4b692b9230465a6a9154269960ce6bf29e66d2fd75ee4daee",
+        "artifacts/formal_audit.json": "291197fc6050d1bef5d1839962a7e4e1b94dd4ad242bbd7fdff8366de3887e35",
+        "artifacts/formal_metrics.json": "af8714b229ca30c70689ec3980052b5db6a4d6a3438ed1e853a020eee495294c",
+        "artifacts/frozen_fits.json": "d7850b42e9b529d39cbd486cf76541b4aa0c7f52aca19649de54b12e8855f9a3",
+        "artifacts/live_metrics.json": "b4a3012d03508b5a63be7545ee99c7c93564c133f23c6f143c9cb65728b2ff1e",
+        "artifacts/live_reconciliation.json": "53e62d8982a927572f78297c69495b8a5ebb1fd4e1559b5e4b4180e15285dd2e",
+        "artifacts/live_rollout_audit.csv": "97c74a847f21fa186d96b07af99f6a8f28a6123fa01f387f460204df01d51a31",
+        "artifacts/reconciliation_plan.json": "e4964770c8a23278b3aefcad1773e0f2fdc62bc783145c839cdd1a0edf065726",
+        "artifacts/replay_prompt_scores.csv": "b43a8d796ae65e4c9953030d879dd9e04fcf89623056516726ae5571d479ac8e",
+        "artifacts/replay_reconciliation.json": "a0192aa61b2cc1a3630305b45b66bad6fc26f7dd9a9bbc6973bb7ba95829d084",
+        "artifacts/run_e004.py": "28f3215f2cae6d1dc206b3dbc8610c80455a30c889e2710cacfec6061c560665",
+        "artifacts/source_manifest.json": "80fb6682d749b56c7313bc4f10a1dfff2e8b702f13401229ab4b4c1eafd3cd8d",
+        "artifacts/source_reconciliation.json": "fe39f5819fe73b33a44081f119ded493f1fe4de6dd075af44c619f0e66a077b1",
+        "artifacts/staged_waterfill.py": "1215e4eea596bccd7606ca07a4d4767728e352fc5c78d18269d8d89b3ee767d1",
+        "artifacts/verify_handoff.py": "b485e852eb0463b68c1ba353b29d5972fd27e3f3c0d51581783ffae0ffc83dd2"
+      }
+    }
+  },
+  "fresh_replication": {
+    "status": "completed_with_documented_protocol_limits",
+    "evidence_dir": "inputs/experiment_evidence/supplement_v05",
+    "handoff_path": "inputs/supplemental_result_v5.json",
+    "handoff_sha256": "6a040802ff6a107a29130b9321105b960ada81238e6a9dc9e020f4b36fbdcaf9",
+    "staged_files_sha256": {
+      "fresh_replication_results.json": "89c8b690b7eb8d86076897ae79f6a01925fed9bf1ad674c0602aa0722eb1c82e",
+      "fresh_frozen_fits.json": "0903b4a385ddc16eea230d6c13d47813ecc77aca1db07e2981212e9217722aa9",
+      "fresh_prompt_scores.csv": "98f62fedff9482e962b8572a67c4e0de41467872015e0cf0ca2c4f9e502e6593",
+      "fresh_prompts.json": "0273962d576cb0597fb89af694559206d7b8285c9690a563f2e7dbecebc089ce",
+      "fresh_datasets_meta.json": "734faa89146a0a714b943184b775761c7375d723daaf6b634f12eb492e7ce13e",
+      "fresh_qwen3_meta.json": "d6be187700988692b35bcb83a2a30a11040c7bd568c0b918a102e3538fd5b7b1",
+      "fresh_olmo2_meta.json": "ce451423dbfc535ec9010e560ae9037b88ed41ede87e8e18319723ea52c52bd6",
+      "fresh_manifest.json": "09b688c7016bd7d08975ed5dfb6aaf4c9d270c13fc1ef354ae8f105fb1f41b97",
+      "driver.log": "d92cfa8539cc79acf69d9a12ff088ca044b18637f4fcddbca3176e43c448444f",
+      "qwen3.log": "8f13ebc918fd65dfba90f87c41be162e8b778bd4f572a02f2d242b76cc2e62d1",
+      "olmo2.log": "7f7faa766ce2d8f2fa9e9f7d12ea00899bb513b5f16e7e33782709d5afe2f864",
+      "run_fresh_replication.py": "f3b416d1d800d76d39221dd912305e922e40db77ffbd29f828298f85ad293290"
+    },
+    "source_manifest_npzs_not_staged": {
+      "fresh_qwen3_f64.npz": {
+        "bytes": 20234060,
+        "sha256": "8dffc8e17545117ea1690dc9b765bdab7329d01a51b110dab80a25fa4f07787e"
+      },
+      "fresh_olmo2_f64.npz": {
+        "bytes": 20210348,
+        "sha256": "1af085c335608d451f0340d02e651419b6451cd2c7b61b2fa294c370c6cc97bd"
+      }
+    },
+    "bootstrap_weights_sha256": "79a129b5d538a99a27647125e3e10980981d0f23d5f1fc2f78f1d3cbde4d9775",
+    "archive_exclusion_bank_sha256": "5fd0747f0cf3c9e4650d16722d994fa12d7aba9e4929d745eaf2ba7e8e81c6bb",
+    "verification_scope": "Verified staged file hashes and privately retained NPZ hashes, archived and fresh split separation, checkpoint revisions, score joins, and aggregation from prompt-level CSVs. Re-ran the supplied analysis from the private NPZs and independently checked the realized support ordering on the stored ranks, the gather transform, and the four main fits. Full-logit regeneration was outside this check.",
+    "execution_limits": [
+      "The engineering pilot passed before main fitting and policy scoring, following collection of all rows (deviating from the planned pre-collection pilot ordering).",
+      "Both archive (T=0.8, top_p=1.0) and fresh (T=1.0, top_p=1.0) generate() calls override temperature and top_p and inherit other checkpoint generation_config defaults (e.g., public Qwen3-8B sets top_k=20 on main); exact resolved generation configurations were not logged.",
+      "Dataset fingerprints and materialized prompt hashes identify the realized inputs; immutable dataset revision arguments and a separately timestamped pre-collection lock of code and runtime caps are absent.",
+      "Tokenizer alignment is sampled on one formatted prompt per pair, and independent cutoff-membership verification would additionally require the discarded draft logits."
+    ],
+    "source_deviations_reconciliation": "fresh_replication_results.json (sha256 89c8b690b7eb8d86076897ae79f6a01925fed9bf1ad674c0602aa0722eb1c82e) is preserved unmodified with its original empty deviations array; the four execution limits above reconcile all post-hoc audited deviations from the planned fresh-prompt protocol without altering the raw artifact digest.",
+    "prior_attempt_as_recorded_in_v5_provenance": {
+      "status_record": "inputs/supplemental_result_v4.json",
+      "status_record_sha256": "db5f5fabaf9ed9e281077d0b06414efe2dcf604df70dd805cc7450eb31dc9c7f",
+      "executor_error": "supplemental experiment executor is unavailable",
+      "engineering_pilot": "unrun",
+      "main_panel": "unrun",
+      "contrast_artifacts": {}
+    },
+    "private_npz_location": "research/.work/datasets/speculative-quantile-waterfilling (private, relative to repository root)/fresh_replication",
+    "writer_raw_row_checks": {
+      "qwen3": {
+        "rows_checked": 11092,
+        "all_rows_max_gather_transform_error": 1.1102230246251565e-16,
+        "main_b8_max_independent_fit_error": 1.687538997430238e-14,
+        "main_scalar_max_independent_grid_objective_error": 8.881784197001252e-16
+      },
+      "olmo2": {
+        "rows_checked": 11079,
+        "all_rows_max_gather_transform_error": 1.1102230246251565e-16,
+        "main_b8_max_independent_fit_error": 5.564992910933597e-15,
+        "main_scalar_max_independent_grid_objective_error": 1.7763568394002505e-15
+      }
+    },
+    "writer_refit_reproduction": {
+      "runtime": "Python 3.14.4 / NumPy 2.5.3",
+      "byte_identical_outputs": [
+        "fresh_frozen_fits.json",
+        "fresh_prompt_scores.csv"
+      ],
+      "max_numeric_difference_in_results_summary": 2.842170943040401e-14
+    }
+  }
+}

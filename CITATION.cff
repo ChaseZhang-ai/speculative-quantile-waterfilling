@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript if you use these materials."
+title: "A Sharp Conditional-Mean Overlap Frontier for Speculative Decoding"
+authors:
+  - name: Anonymous
+type: dataset
+version: "v07"
+repository-code: "https://github.com/ChaseZhang-ai/speculative-quantile-waterfilling"
+preferred-citation:
+  type: unpublished
+  title: "A Sharp Conditional-Mean Overlap Frontier for Speculative Decoding"
+  authors:
+    - name: Anonymous
+  year: 2026
+  notes: "Manuscript v07"
+  url: "https://github.com/ChaseZhang-ai/speculative-quantile-waterfilling/blob/main/paper/speculative-quantile-waterfilling-v07.pdf"

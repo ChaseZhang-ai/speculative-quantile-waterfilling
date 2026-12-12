@@ -1,0 +1,30 @@
+{
+  "math": {
+    "dataset": "openai/gsm8k",
+    "config": "main",
+    "split": "test",
+    "num_rows": 1319,
+    "fingerprint": "59ec1b7f9357c7a2"
+  },
+  "science_qa": {
+    "dataset": "allenai/ai2_arc",
+    "config": "ARC-Challenge",
+    "split": "test",
+    "num_rows": 1172,
+    "fingerprint": "a4361c3f3e560fcd"
+  },
+  "code": {
+    "dataset": "google-research-datasets/mbpp",
+    "config": "sanitized",
+    "split": "test",
+    "num_rows": 257,
+    "fingerprint": "2a3e2ac261e947c2"
+  },
+  "open_ended": {
+    "dataset": "databricks/databricks-dolly-15k",
+    "config": "default",
+    "split": "train",
+    "num_rows": 15011,
+    "fingerprint": "2537fb912ac88184"
+  }
+}
